@@ -1,5 +1,5 @@
 resource "aws_guardduty_detector" "guardduty" {
-  count = var.manage_guardduty ? 1: 0
+  count  = var.manage_guardduty ? 1 : 0
   enable = true
 }
 
@@ -11,14 +11,14 @@ resource "aws_guardduty_detector_feature" "disabled_features" {
 }
 
 resource "aws_guardduty_detector_feature" "enabled_features" {
-  for_each    = var.manage_guardduty ? toset(["EKS_AUDIT_LOGS"]): toset([])
+  for_each    = var.manage_guardduty ? toset(["EKS_AUDIT_LOGS"]) : toset([])
   detector_id = aws_guardduty_detector.guardduty[0].id
   name        = each.value
   status      = "ENABLED"
 }
 
 resource "aws_guardduty_detector_feature" "enable_agents" {
-  count = var.manage_guardduty ? 1: 0
+  count       = var.manage_guardduty ? 1 : 0
   detector_id = aws_guardduty_detector.guardduty[0].id
   name        = "RUNTIME_MONITORING"
   status      = "ENABLED"
@@ -47,20 +47,20 @@ data "sops_file" "pagerduty_guardduty_integration" {
 }
 
 resource "aws_sns_topic" "guardduty" {
-  count = var.manage_guardduty ? 1: 0
-  name = "guardduty-findings-2i2c"
+  count = var.manage_guardduty ? 1 : 0
+  name  = "guardduty-findings-2i2c"
 }
 
 resource "aws_sns_topic_subscription" "guardduty_https_target" {
-  count = var.manage_guardduty ? 1: 0
+  count     = var.manage_guardduty ? 1 : 0
   topic_arn = aws_sns_topic.guardduty[0].arn
   protocol  = "https"
   endpoint  = data.sops_file.pagerduty_guardduty_integration.data["pagerdutyIntegration.url"]
 }
 
 resource "aws_cloudwatch_event_rule" "guardduty_finding" {
-  count = var.manage_guardduty ? 1: 0
-  name = "guardduty-to-sns"
+  count = var.manage_guardduty ? 1 : 0
+  name  = "guardduty-to-sns"
 
   event_pattern = jsonencode({
     source = ["aws.guardduty"]
@@ -71,7 +71,7 @@ resource "aws_cloudwatch_event_rule" "guardduty_finding" {
 }
 
 resource "aws_cloudwatch_event_target" "guardduty" {
-  count = var.manage_guardduty ? 1: 0
+  count     = var.manage_guardduty ? 1 : 0
   rule      = aws_cloudwatch_event_rule.guardduty_finding[0].name
   target_id = "SendToSNS"
   arn       = aws_sns_topic.guardduty[0].arn
@@ -79,7 +79,7 @@ resource "aws_cloudwatch_event_target" "guardduty" {
 
 
 resource "aws_sns_topic_policy" "guardduty" {
-  count = var.manage_guardduty ? 1: 0
+  count  = var.manage_guardduty ? 1 : 0
   arn    = aws_sns_topic.guardduty[0].arn
   policy = data.aws_iam_policy_document.guardduty_topic_policy.json
 }

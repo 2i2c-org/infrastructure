@@ -349,8 +349,8 @@ variable "enable_ebs_alarms" {
 }
 
 variable "manage_guardduty" {
-  default = false
-  type = bool
+  default     = false
+  type        = bool
   description = <<-EOT
   Take over and manage GuardDuty alerts for this AWS account
   EOT
