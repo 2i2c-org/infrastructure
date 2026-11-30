@@ -4,7 +4,7 @@ resource "aws_guardduty_detector" "guardduty" {
 }
 
 resource "aws_guardduty_detector_feature" "disabled_features" {
-  for_each    = var.manage_guardduty ? toset(["S3_DATA_EVENTS", "RDS_LOGIN_EVENTS", "LAMBDA_NETWORK_LOGS", "EKS_RUNTIME_MONITORING"]) : toset([])
+  for_each    = var.manage_guardduty ? toset(["S3_DATA_EVENTS", "RDS_LOGIN_EVENTS", "LAMBDA_NETWORK_LOGS", "EKS_RUNTIME_MONITORING", "RUNTIME_MONITORING"]) : toset([])
   detector_id = aws_guardduty_detector.guardduty[0].id
   name        = each.value
   status      = "DISABLED"
@@ -16,30 +16,6 @@ resource "aws_guardduty_detector_feature" "enabled_features" {
   name        = each.value
   status      = "ENABLED"
 }
-
-resource "aws_guardduty_detector_feature" "enable_agents" {
-  count       = var.manage_guardduty ? 1 : 0
-  detector_id = aws_guardduty_detector.guardduty[0].id
-  name        = "RUNTIME_MONITORING"
-  status      = "ENABLED"
-
-  additional_configuration {
-    name   = "EKS_ADDON_MANAGEMENT"
-    status = "ENABLED"
-  }
-
-  additional_configuration {
-    name   = "EC2_AGENT_MANAGEMENT"
-    status = "ENABLED"
-  }
-
-  additional_configuration {
-    # Explicitly set this here to prevent terraform from flip-flopping
-    name   = "ECS_FARGATE_AGENT_MANAGEMENT"
-    status = "DISABLED"
-  }
-}
-
 
 data "sops_file" "pagerduty_guardduty_integration" {
   # Read sops encrypted file containing integration key for pagerduty
