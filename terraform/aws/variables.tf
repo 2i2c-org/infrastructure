@@ -347,3 +347,11 @@ variable "enable_ebs_alarms" {
   Enable alerts for IOPs and throughput
   EOT
 }
+
+variable "manage_guardduty" {
+  default = false
+  type = bool
+  description = <<-EOT
+  Take over and manage GuardDuty alerts for this AWS account
+  EOT
+}
