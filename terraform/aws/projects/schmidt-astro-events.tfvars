@@ -16,6 +16,9 @@ ebs_volumes = {
     name_suffix = "workshop",
     type        = "gp3",
     size        = 100,
+    # Let's bump these far up, since we will not be online to supervise
+    iops       = 15000,
+    throughput = 1000,
     tags = {
       "2i2c:hub-name" : "workshop"
       "JHCM:HubName" : "workshop"
