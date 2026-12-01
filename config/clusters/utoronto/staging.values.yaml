@@ -2,7 +2,7 @@ jupyterhub:
   singleuser:
     image:
       name: quay.io/2i2c/utoronto-image
-      tag: 4664087-security-patch-2025-07-28
+      tag: 2026-12-01
   hub:
     db:
       pvc:
