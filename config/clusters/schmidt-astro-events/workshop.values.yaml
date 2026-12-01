@@ -2,7 +2,8 @@ nodePlaceholder:
   enabled: true
   nodeSelector:
     node.kubernetes.io/instance-type: r8i.2xlarge
-  replicas: 0
+  # 4 x 15GiB profiles per r8i.2xlarge, for 30 users
+  replicas: 8
 nfs:
   pv:
     serverIP: 10.100.211.228
