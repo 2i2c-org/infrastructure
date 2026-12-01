@@ -1,5 +1,5 @@
 # Image lives at quay.io/2i2c/cloudbank-hub
 
 jupyterhub-fancy-profiles==0.7.0
-jupyterhub-usage-quotas==0.1.7
+jupyterhub-usage-quotas==0.3.0
 oauthenticator==17.5.0
