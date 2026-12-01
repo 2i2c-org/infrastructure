@@ -13,7 +13,11 @@ metadata:
     cert-manager.io/cluster-issuer: letsencrypt-prod
     # for nginx-ingress controller
     nginx.org/server-snippets: |
+      {{ if .serverSnippets -}}
+      {{ .serverSnippets | nindent 6 }}
+      {{- else -}}
       rewrite "^\/(?!\.well-known\/acme-challenge)(.*)$" "$scheme://{{ .to }}/$1" {{ .type | default "redirect" }};
+      {{- end }}
     # Allow cert-manager to edit this ingress
     # as nginx-ingress considers duplicate hosts "host collisions"
     # causing problems when cert-manager creates the temporary ACME ingress
