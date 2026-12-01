@@ -42,6 +42,7 @@ jupyterhub:
         - sean.smorris@berkeley.edu
         - ericvd@berkeley.edu
         - cearto@uta.edu
+        - sophie.stephenson@uta.edu
 jupyterhub-home-nfs:
   gke:
     volumeId: projects/cb-1003-1696/zones/us-central1-b/disks/hub-nfs-homedirs-uta
