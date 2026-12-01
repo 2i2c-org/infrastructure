@@ -68,7 +68,7 @@ persistent_disks = {
     name_suffix = "chicagostate"
   }
   "clarku" = {
-    size        = 100
+    size        = 125
     name_suffix = "clarku"
   }
   "cloud-county" = {
