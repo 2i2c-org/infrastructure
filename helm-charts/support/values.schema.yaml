@@ -126,6 +126,10 @@ properties:
               type: string
               description: |
                 Domain to redirect to
+            serverSnippets:
+              type: string
+              description: |
+                Optional server snippets to use instead of redirect
             type:
               type: string
               enum: ["redirect", "permanent"]
