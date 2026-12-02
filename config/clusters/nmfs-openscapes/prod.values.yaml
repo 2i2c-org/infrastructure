@@ -26,6 +26,7 @@ jupyterhub:
         - nmfs-openscapes:mentors
         - nmfs-openscapes:2026-jupyterhub
         - nmfs-openscapes:2024-nmfs-champions-cohort
+        - nmfs-openscapes:2i2c-high-compute-quota
 
 jupyterhub-home-nfs:
   eks:
