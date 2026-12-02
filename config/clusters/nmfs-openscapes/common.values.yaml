@@ -310,6 +310,13 @@ jupyterhub:
             limit: 5000G
             window: 30
           intersection: max
+        policy:
+        - resource: memory
+          limit: 25000G
+          window: 30
+          scope:
+            group:
+            - nmfs-openscapes:2i2c-high-compute-quota
       UsageViewer:
         enable_compute: true
   scheduling:
