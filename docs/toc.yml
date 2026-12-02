@@ -212,6 +212,7 @@ project:
       - file: topic/monitoring-alerting/cost-monitoring-system.md
       - file: topic/monitoring-alerting/escalation-policies.md
       - file: topic/monitoring-alerting/grafana.md
+      - file: topic/monitoring-alerting/guardduty.md
       - file: topic/monitoring-alerting/prometheus.md
       - file: topic/monitoring-alerting/uptime-checks-alerts.md
   - title: Contributing

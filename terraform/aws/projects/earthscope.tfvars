@@ -64,3 +64,5 @@ hub_cloud_permissions = {
     bucket_admin_access : ["scratch-binder"],
   },
 }
+
+manage_guardduty = true
