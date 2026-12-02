@@ -23,6 +23,7 @@ jupyterhub:
         allowed_organizations:
         - fish-pace:2026-hackweek-jupyterhub
         - nmfs-openscapes:longterm-access-2i2c
+        - nmfs-opnescapes:2i2c-high-compute-quota
         - nmfs-openscapes:mentors
         - nmfs-openscapes:2026-jupyterhub
         - nmfs-openscapes:2024-nmfs-champions-cohort
