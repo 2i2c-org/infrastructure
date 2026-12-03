@@ -57,10 +57,11 @@ resource "aws_cloudwatch_event_target" "guardduty" {
 resource "aws_sns_topic_policy" "guardduty" {
   count  = var.manage_guardduty ? 1 : 0
   arn    = aws_sns_topic.guardduty[0].arn
-  policy = data.aws_iam_policy_document.guardduty_topic_policy.json
+  policy = data.aws_iam_policy_document.guardduty_topic_policy[0].json
 }
 
 data "aws_iam_policy_document" "guardduty_topic_policy" {
+  count = var.manage_guardduty ? 1 : 0
   statement {
     effect  = "Allow"
     actions = ["SNS:Publish"]
