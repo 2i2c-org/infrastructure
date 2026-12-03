@@ -13,9 +13,11 @@ basehub:
       value: http://hub.staging.svc.cluster.local:8081/hub/api
 
   jupyterhub-home-nfs:
+    enabled: false
     eks:
       volumeId: vol-048bc2e56c703117c
 
   nfs:
+    enabled: false
     pv:
       serverIP: 10.100.214.209
