@@ -38,6 +38,9 @@ redirects:
   - from: hub.ghg.center
     to: <not-required>
     serverSnippets: |
+      location = / {
+        return 301 $scheme://binder.ghg.2i2c.cloud/v2/gh/US-GHG-Center/ghgc-docs/HEAD?labpath=user_data_notebooks/;
+      }
       location /hub/user-redirect/git-pull {
         # Require correct repo
         if ($arg_repo != "https%3A%2F%2Fgithub.com%2FUS-GHG-Center%2Fghgc-docs") {
