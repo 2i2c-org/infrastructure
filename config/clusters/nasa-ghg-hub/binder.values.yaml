@@ -123,7 +123,7 @@ binderhub-service:
   - name: JUPYTERHUB_API_URL
     value: http://hub.binder.svc.cluster.local:8081/hub/api
     # Without this, the redirect URL to /hub/api/... gets
-    # appended to binderhub's URL instead of the hub's
+    # appended to BinderHub's URL instead of the hub's
   - name: JUPYTERHUB_BASE_URL
     value: https://hub.binder.ghg.2i2c.cloud/
   buildPodsRegistryCredentials:
