@@ -14,8 +14,8 @@ basehub:
 
   jupyterhub-home-nfs:
     eks:
-      volumeId: vol-01889854859d8768d
+      volumeId: vol-048bc2e56c703117c
 
   nfs:
     pv:
-      serverIP: 10.100.155.30
+      serverIP: 10.100.214.209

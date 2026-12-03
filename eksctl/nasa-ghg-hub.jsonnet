@@ -19,7 +19,7 @@ local c = cluster.makeCluster(
       'r6i.4xlarge',
     ],
   ],
-  hubs=['staging', 'prod', 'binder'],
-  nodeGroupGenerations=['c']
+  hubs=['staging', 'binder'],
+  nodeGroupGenerations=['d']
 );
 c

@@ -32,3 +32,24 @@ prometheus:
 
 calico:
   enabled: true
+
+redirects:
+  rules:
+  - from: hub.ghg.center
+    to: <not-required>
+    serverSnippets: |
+      location /hub/user-redirect/git-pull {
+        # Require correct repo
+        if ($arg_repo != "https%3A%2F%2Fgithub.com%2FUS-GHG-Center%2Fghgc-docs") {
+           return 404;
+        }
+         # Require main branch
+         if ($arg_branch != "main") {
+            return 404;
+        }
+        # Match labpath
+        if ($arg_urlpath ~ ^lab%2Ftree%2Fghgc-docs%2F(?<labpath>.*)$) {
+          return 301 $scheme://binder.ghg.2i2c.cloud/v2/gh/US-GHG-Center/ghgc-docs/HEAD?labpath=$labpath;
+        }
+        return 404;
+      }
