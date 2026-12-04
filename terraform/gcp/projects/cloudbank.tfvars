@@ -220,7 +220,7 @@ persistent_disks = {
     name_suffix = "lbcc"
   }
   "maine" = {
-    size        = 25
+    size        = 50
     name_suffix = "maine"
   }
   "marian" = {
