@@ -18,7 +18,7 @@ resource "aws_ebs_volume" "nfs_home_dirs" {
   })
 
   lifecycle {
-    prevent_destroy = true
+    prevent_destroy = false
   }
 }
 

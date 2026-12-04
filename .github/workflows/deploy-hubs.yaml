@@ -193,7 +193,6 @@ jobs:
       failure_nasa-cryo: ${{ steps.declare-failure.outputs.failure_nasa-cryo }}
       failure_nasa-ghg-hub: ${{ steps.declare-failure.outputs.failure_nasa-ghg-hub }}
       failure_nasa-veda: ${{ steps.declare-failure.outputs.failure_nasa-veda }}
-      failure_neurohackademy: ${{ steps.declare-failure.outputs.failure_neurohackademy }}
       failure_nmfs-openscapes: ${{ steps.declare-failure.outputs.failure_nmfs-openscapes }}
       failure_oceanhackweek: ${{ steps.declare-failure.outputs.failure_oceanhackweek }}
       failure_openscapeshub: ${{ steps.declare-failure.outputs.failure_openscapeshub }}
@@ -427,7 +426,6 @@ jobs:
       failure_nasa-cryo_staging: ${{ steps.declare-failure.outputs.failure_nasa-cryo_staging }}
       failure_nasa-ghg-hub_staging: ${{ steps.declare-failure.outputs.failure_nasa-ghg-hub_staging }}
       failure_nasa-veda_staging: ${{ steps.declare-failure.outputs.failure_nasa-veda_staging }}
-      failure_neurohackademy_staging: ${{ steps.declare-failure.outputs.failure_neurohackademy_staging }}
       failure_nmfs-openscapes_staging: ${{ steps.declare-failure.outputs.failure_nmfs-openscapes_staging }}
       failure_oceanhackweek_staging: ${{ steps.declare-failure.outputs.failure_oceanhackweek_staging }}
       failure_openscapeshub_staging: ${{ steps.declare-failure.outputs.failure_openscapeshub_staging }}
