@@ -67,6 +67,13 @@ dependencies:
     repository: https://fluent.github.io/helm-charts
     condition: fluent-bit.enabled
 
+  # fluent-bit-collector, used to ship container logs to CloudWatch Logs
+  - name: fluent-bit-collector
+    version: "1.1.4"
+    repository: https://fluent.github.io/helm-charts
+    condition: fluent-bit-collector-logs.enabled
+    alias: fluent-bit-collector-logs
+
   # k8s-autoscaler-plugins, scale k8s cluster ahead of time with plugins.
   # https://github.com/2i2c-org/k8s-autoscaler-plugins.
   - name: k8s-autoscaler-plugins
