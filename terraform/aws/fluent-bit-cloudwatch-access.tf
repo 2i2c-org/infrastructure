@@ -1,8 +1,10 @@
-// IAM role for the fluent-bit deployment in the support chart, which ships
-// Kubernetes Events to CloudWatch Logs.
+// IAM roles for the fluent-bit in the support chart.
+// One to ship Kubernetes Events to CloudWatch Logs,
+// and another one to ship container logs to CloudWatch Logs
 
 locals {
   k8s_event_exporter_log_group_name = "/2i2c/${var.cluster_name}/k8s-events"
+  k8s_logs_exporter_log_group_name  = "/2i2c/${var.cluster_name}/k8s-logs"
 }
 
 resource "aws_iam_role" "k8s_event_exporter_cloudwatch" {

@@ -323,6 +323,15 @@ variable "enable_k8s_event_exporter" {
   EOT
 }
 
+variable "enable_k8s_logs_exporter" {
+  type        = bool
+  default     = false
+  description = <<-EOT
+  Create an IAM role letting the support chart's fluent-bit-collector deployment write
+  container logs to CloudWatch Logs.
+  EOT
+}
+
 variable "enable_efs_backup" {
   type        = bool
   default     = true
