@@ -502,6 +502,24 @@ fluent-bit:
     - name: state
       mountPath: /var/lib/fluent-bit
 
+fluent-bit-collector-logs:
+  enabled: false
+  kind: DaemonSet
+  resources:
+    requests:
+      cpu: 5m
+      memory: 64Mi
+    limits:
+      cpu: 100m
+      memory: 128Mi
+  config:
+    parsersFile: /fluent-bit-collector-logs/etc/parsers.conf
+  storage:
+    # -- If `true`, writeable host filesystem storage will be enabled.
+    # Leave it off for now, though this will generate duplicates
+    enabled: false
+
+
 k8s-autoscaler-plugins:
   enabled: false
 
