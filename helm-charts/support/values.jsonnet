@@ -255,6 +255,26 @@ local makeNodeScaleUpUsageAlert = function(
   },
 };
 
+local makeNewUsersAlert = function(
+  summary,
+  severity,
+                          ) {
+  alert: 'Significant increase in new users - JupyterHub Total Users count in ' + cluster_name + ' cluster has > 5 new users per hour over the last 3 hours.',
+  expr: |||
+    max(
+      delta(jupyterhub_total_users[1h])
+    ) by (namespace) > 5
+  |||,
+  'for': '3h',
+  labels: {
+    cluster: cluster_name,
+    severity: severity,
+  },
+  annotations: {
+    summary: summary,
+  },
+};
+
 local makeUsageQuotasFailOpenAlert = function(
   summary,
   severity,
@@ -605,6 +625,13 @@ local scratchDiskVACConfigMapping = {
               ],
             },
             {
+              receiver: 'significant-new-users-pager',
+              matchers: [
+                'cluster =~ .*',
+                'alertname =~ ".*new users.*"',
+              ],
+            },
+            {
               receiver: 'jupyterhub-usage-quotas',
               matchers: [
                 'cluster =~ .*',
@@ -746,6 +773,15 @@ local scratchDiskVACConfigMapping = {
             rules: [
               makeNodeScaleUpUsageAlert(
                 'Significant node scaleup and compute usage',
+                'action needed this week'
+              ),
+            ],
+          },
+          {
+            name: 'Significant increase in new users',
+            rules: [
+              makeNewUsersAlert(
+                'Significant increase in JupyterHub Total Users count',
                 'action needed this week'
               ),
             ],
