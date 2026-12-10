@@ -95,9 +95,19 @@ There is additional automation that runs each time an alert like this is trigger
 - In addition, if the health check succeeds, the incident is resolved and a message with this status is posted in the relevant `#alerts-*` Slack channel
 - If the health check fails, then a message, mentioning the channel members, is posted in the relevant `#alerts-*` Slack channel
 
-### What to do for alerts on significant node scaleups
+### What to do for alerts on significant activity
+
+#### Node scaleups
 
 When the node count is more than twice the rolling daily average, together with CPU usage > 80%, then this could indicate normal use, such as a workshop event, or abuse such as cryptojacking, which requires immediate attention.
+
+#### New users
+
+When the `jupyterhub_total_user` counts exceeds more than 5 users per hour sustained over 3 hours, then this could indicate normal use, such as a workshop event, or abuse such as cryptojacking, which requires immediate attention.
+
+#### Actions
+
+It's often difficult to discern legitimate from illegitimate use. A single alert for significant activity may not be conclusive, but multiple alerts together with context is more useful.
 
 Check the team events calendar to verify a community event is taking place. If so, you can resolve the alert straight away.
 
