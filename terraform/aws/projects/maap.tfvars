@@ -230,7 +230,6 @@ enable_nfs_backup = true
 
 enable_jupyterhub_cost_monitoring = true
 
-enable_k8s_event_exporter = true
 exporter = {
   "events" : {
     sa_name   = "support-fluent-bit"

@@ -492,12 +492,20 @@ local configCostMonitoring = {
   },
 };
 
-local configFluentBit = {
+local configFluentBitEventsCollector = {
   serviceAccount: {
     annotations: if provider_name == 'aws' then {
-      // See terraform/aws/k8s-event-exporter.tf
       'eks.amazonaws.com/role-arn': 'arn:aws:iam::%s:role/k8s_event_exporter_cloudwatch' % account_id,
     } else {},
+  },
+};
+
+local configFluentBitLogsCollector = {
+  serviceAccount: {
+    annotations: if provider_name == 'aws' then {
+      'eks.amazonaws.com/role-arn': 'arn:aws:iam::%s:role/k8s_logs_exporter_cloudwatch' % account_id,
+    } else {},
+    name: 'fluent-bit-collector-logs',
   },
 };
 
@@ -773,7 +781,8 @@ local scratchDiskVACConfigMapping = {
     },
   },
   'jupyterhub-cost-monitoring': if provider_name == 'aws' then configCostMonitoring else { enabled: false },
-  'fluent-bit': configFluentBit,
+  'fluent-bit': configFluentBitEventsCollector,
+  'fluent-bit-collector-logs': configFluentBitLogsCollector,
   scratchDiskVAC: std.get(scratchDiskVACConfigMapping, provider_name, {
     enabled: false,  // Default to turned off for unknown cloud providers
   }),
