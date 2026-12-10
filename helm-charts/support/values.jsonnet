@@ -618,17 +618,10 @@ local scratchDiskVACConfigMapping = {
               ],
             },
             {
-              receiver: 'significant-node-scaleup-pager',
+              receiver: 'significant-activity-pager',
               matchers: [
                 'cluster =~ .*',
-                'alertname =~ ".*node scaleup.*"',
-              ],
-            },
-            {
-              receiver: 'significant-new-users-pager',
-              matchers: [
-                'cluster =~ .*',
-                'alertname =~ ".*new users.*"',
+                'alertname =~ "Significant.*"',
               ],
             },
             {
@@ -769,17 +762,12 @@ local scratchDiskVACConfigMapping = {
             ],
           },
           {
-            name: 'Significant node scaleup',
+            name: 'Significant activity detected',
             rules: [
               makeNodeScaleUpUsageAlert(
                 'Significant node scaleup and compute usage',
                 'action needed this week'
               ),
-            ],
-          },
-          {
-            name: 'Significant increase in new users',
-            rules: [
               makeNewUsersAlert(
                 'Significant increase in JupyterHub Total Users count',
                 'action needed this week'
