@@ -95,9 +95,16 @@ There is additional automation that runs each time an alert like this is trigger
 - In addition, if the health check succeeds, the incident is resolved and a message with this status is posted in the relevant `#alerts-*` Slack channel
 - If the health check fails, then a message, mentioning the channel members, is posted in the relevant `#alerts-*` Slack channel
 
-### What to do for alerts on significant node scaleups
+### What to do for alerts on significant activity
 
-When the node count is more than twice the rolling daily average, together with CPU usage > 80%, then this could indicate normal use, such as a workshop event, or abuse such as cryptojacking, which requires immediate attention.
+It's often difficult to discern between normal use, such as a workshop event, or abuse such as cryptojacking, which requires immediate attention. A single alert for significant activity may not be conclusive, but multiple alerts together with context is more useful.
+
+#### Alerts
+
+- Node scaleups: When the node count is more than twice the rolling daily average, together with CPU usage > 80%, then this could indicate normal use, such as a workshop event, or abuse such as cryptojacking, which requires immediate attention.
+- New users: When the `jupyterhub_total_user` counts exceeds more than 5 users per hour sustained over 3 hours, then this could indicate normal use, such as a workshop event, or abuse such as cryptojacking, which requires immediate attention.
+
+#### Actions
 
 Check the team events calendar to verify a community event is taking place. If so, you can resolve the alert straight away.
 
@@ -124,7 +131,7 @@ The causes for this can be varied, and it always requires investigation. Some co
 4. The requested resources are too big to fit on the node type that was requested. Our resource generation script is designed to guard against this. Check to see if we are actually using the resource generation script here.
 5. There is not enough quota in the cloud project for node spin up to happen. Check the cloud console to see if this is the case, and request additional quota.
 6. There is a cloud provider outage. Check out their status page.
-7. A mysterious 7th option. Form a mental model of our infrastructure, and poke around. If you find any useful info,
+7. A mysterious 7th option. Form a mental model of our infrastructure, and poke around. If you find any useful info, then write it down in the resolution notes and/or update our infra docs.
 
 ### What to do for alerts on home directory IOPs or Throughput
 
