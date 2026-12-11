@@ -1,3 +1,8 @@
+nodePlaceholder:
+  enabled: true
+  nodeSelector:
+    2i2c/hub-name:
+  replicas: 0
 jupyterhub:
   ingress:
     hosts: [highmem.datatools.utoronto.ca]
