@@ -314,12 +314,23 @@ variable "enable_jupyterhub_cost_tags" {
   EOT
 }
 
-variable "enable_k8s_event_exporter" {
-  type        = bool
-  default     = false
+variable "exporter" {
+  type = map(object({
+    sa_name   = string
+    log_group = string
+  }))
+  default = {}
+
+  validation {
+    condition = alltrue([
+      for exporter, _ in var.exporter : contains(["events", "logs"], exporter)
+    ])
+    error_message = "exporter must be one of: events, logs"
+  }
+
   description = <<-EOT
-  Create an IAM role letting the support chart's fluent-bit deployment write
-  Kubernetes Events to CloudWatch Logs.
+  Create IAM roles letting the support chart's fluent-bit various installations
+  export to CloudWatch Logs. Currently exporting events and logs is supported.
   EOT
 }
 
