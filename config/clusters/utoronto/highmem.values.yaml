@@ -11,5 +11,5 @@ jupyterhub:
         storage: 60Gi
   singleuser:
     memory:
-      limit: 6G
-      guarantee: 3G
+      limit: 8G
+      guarantee: 8G
