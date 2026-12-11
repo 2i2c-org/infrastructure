@@ -55,10 +55,11 @@ node_pools = {
       vm_size : "Standard_E8s_v5",
       os_disk_size_gb : 200,
       kubelet_disk_type : "OS",
-      min : 1,
+      min : 0,
       max : 20,
 
-      kubernetes_version : "1.34.1", # Add this variable set to the current k8s version
+      kubernetes_version : "1.34.1",
+      taints : ["old_k8s_version=manual-phaseout:NoSchedule"]
     },
     {
       name : "usere8sv5a",

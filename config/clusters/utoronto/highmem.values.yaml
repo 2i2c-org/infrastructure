@@ -1,3 +1,8 @@
+nodePlaceholder:
+  enabled: true
+  nodeSelector:
+    2i2c/hub-name:
+  replicas: 0
 jupyterhub:
   ingress:
     hosts: [highmem.datatools.utoronto.ca]
@@ -11,5 +16,5 @@ jupyterhub:
         storage: 60Gi
   singleuser:
     memory:
-      limit: 6G
-      guarantee: 3G
+      limit: 8G
+      guarantee: 8G

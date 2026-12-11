@@ -171,10 +171,15 @@ This time, it could take up to 10 mins to complete.
 
 #### Upgrading the user pools (rolling upgrades, using drain or not)
 
-1. *Create a new node group*
+1. *Delete the old node group*
+
+   If there's a nodepool that has an older k8s version pinned that has been replaced by another one, running a newer k8s version, then remove it's definition from the `.tfvars` file.
+
+1. *Create a new node group and taint the old one*
 
    Duplicate the config for the node pool you wish to upgrade.
    Update the name so it doesn't clash, and make sure *not* to copy the `kubernetes_version` variable from the first node pool.
+   For the old node pool, add a taint to prevent new pods from scheduling on it.
 
    ```
    node_pools = {
@@ -187,6 +192,10 @@ This time, it could take up to 10 mins to complete.
          min : 0,
          max : 100,
          kubernetes_version : "1.30.3",
+
+         # FIXME: tainted, to be deleted when empty or during next upgrade.
+         # Replaced by equivalent during k8s upgrade.
+         taints : ["old_k8s_version=manual-phaseout:NoSchedule"]
        },
        {
          name : "usere8sv5b",  # Change the name
@@ -207,12 +216,15 @@ This time, it could take up to 10 mins to complete.
 
    Run a terraform plan and apply to create the new node pool.
 
+1. *Make sure the old node pool min size is zero*
+
+   If the old node pool's min size is not zero, then set it to zero in the `.tfvars` file and run a terraform plan and apply. This will allow it to scale down to zero when all user pods running there are stopped.
+
 1. *Taint and wait*
 
    If you're not going to forcefully drain the old node pool's nodes (recommended for user node pools), you have to wait for them to empty out before deleting the old node pool.
 
    First, taint the old node pool's nodes to prevent new pods from scheduling on them.
-   It also prevents the cluster-autoscaler from scaling up new such nodes, at least until they have all scaled down.
 
    ```bash
    kubectl taint node manual-phaseout:NoSchedule -l kubernetes.azure.com/agentpool=usere8sv5
@@ -225,11 +237,6 @@ This time, it could take up to 10 mins to complete.
    ```
 
    You can now commit these changes and come back to the final deletion step at a later point in time.
-
-1. *Delete the old node group*
-
-   If you added a duplicated and renamed node pool, then remove it's definition from the `.tfvars` file.
-   Run a terraform plan and apply to delete the node pool.
 
 ### 6. Commit changes
 
