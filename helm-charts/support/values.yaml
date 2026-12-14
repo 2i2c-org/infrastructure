@@ -512,8 +512,6 @@ fluent-bit-collector-logs:
     limits:
       cpu: 100m
       memory: 128Mi
-  config:
-    parsersFile: /fluent-bit-collector-logs/etc/parsers.conf
   storage:
     # -- If `true`, writeable host filesystem storage will be enabled.
     # Leave it off for now, though this will generate duplicates

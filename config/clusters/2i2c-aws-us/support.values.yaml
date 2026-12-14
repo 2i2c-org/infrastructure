@@ -40,5 +40,8 @@ nvidiaDevicePlugin:
   aws:
     enabled: true
 
+fluent-bit:
+  enabled: false
+
 fluent-bit-collector-logs:
-  enabled: true
+  enabled: false

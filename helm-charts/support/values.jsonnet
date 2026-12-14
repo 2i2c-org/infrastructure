@@ -518,6 +518,18 @@ local configFluentBitEvents = {
       'eks.amazonaws.com/role-arn': 'arn:aws:iam::%s:role/k8s_event_exporter_cloudwatch' % account_id,
     } else {},
   },
+  config: {
+    outputs: |||
+      [OUTPUT]
+          Name cloudwatch_logs
+          Match *
+          region %s
+          log_group_name k8s-events
+          log_stream_name events
+          auto_create_group On
+          log_retention_days 7
+    ||| % region,
+  },
 };
 
 local configFluentBitCollectorLogs = {

@@ -17,7 +17,7 @@ required:
   - disableCoredumps
   - global
   - fluent-bit
-- fluent-bit-collector-logs
+  - fluent-bit-collector-logs
   - k8s-autoscaler-plugins
   - scratchDiskVAC
 properties:
