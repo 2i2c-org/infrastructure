@@ -405,7 +405,7 @@ basehub:
                 display_name: GeoLab-GPU
                 slug: geolab-gpu
                 kubespawner_override:
-                  image: public.ecr.aws/earthscope/geolab/geolab-gpu:latest
+                  image: public.ecr.aws/earthscope/geolab-gpu/geolab-gpu:latest
               tensorflow:
                 display_name: Pangeo Tensorflow ML Notebook
                 slug: tensorflow
