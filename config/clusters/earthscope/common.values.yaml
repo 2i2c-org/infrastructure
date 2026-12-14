@@ -141,6 +141,11 @@ basehub:
           - self
           - users:activity!user
           - access:services!service=dask-gateway
+        dask-users:
+          scopes:
+          - access:services!service=dask-gateway
+          groups:
+          - dask
     singleuser:
       cloudMetadata:
         blockWithIptables: false
