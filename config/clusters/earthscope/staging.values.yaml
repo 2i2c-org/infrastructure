@@ -17,12 +17,6 @@ basehub:
             audience: https://api.dev.earthscope.org
           admin_groups:
           - geolab-admin
-      loadRoles:
-        dask-users:
-          scopes:
-          - access:services!service=dask-gateway
-          groups:
-          - dask
     singleuser:
       extraEnv:
         SCRATCH_BUCKET: s3://earthscope-scratch-staging/$(JUPYTERHUB_USER)
