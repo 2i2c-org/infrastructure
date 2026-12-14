@@ -10,9 +10,9 @@ prometheus:
         - prometheus.earthscope.2i2c.cloud
     resources:
       requests:
-        memory: 8Gi
+        memory: 12Gi
       limits:
-        memory: 8Gi
+        memory: 12Gi
 grafana:
   grafana.ini:
     server:
