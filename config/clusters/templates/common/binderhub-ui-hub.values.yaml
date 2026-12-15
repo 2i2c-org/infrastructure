@@ -7,8 +7,6 @@ jupyterhub:
       - hosts: [{{ jupyterhub_domain }}]
         secretName: https-auto-tls
   custom:
-    usageQuotas:
-      enabled: false
     binderhubUI:
       enabled: true
     2i2c:

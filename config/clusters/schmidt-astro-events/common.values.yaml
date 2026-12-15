@@ -6,8 +6,6 @@ dask-gateway:
   enabled: false
 jupyterhub:
   custom:
-    usageQuotas:
-      enabled: false
     litellmKeyProvisioner:
       enabled: false
       url: https://ai-workshops-gateway.uwssec.org

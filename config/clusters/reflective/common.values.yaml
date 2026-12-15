@@ -15,8 +15,6 @@ dask-gateway:
 
 jupyterhub:
   custom:
-    usageQuotas:
-      enabled: true
     daskhubSetup:
       enabled: true
     2i2c:
