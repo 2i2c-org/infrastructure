@@ -8,8 +8,6 @@ jupyterhub:
     every: 300
     # Cull after 4h of inactivity
     timeout: 14400
-    # No pods over 24h long
-    maxAge: 86400
   ingress:
     hosts: [highmem.datatools.utoronto.ca]
     tls:
@@ -24,3 +22,7 @@ jupyterhub:
     memory:
       limit: 8G
       guarantee: 8G
+    # Ensure exam fairness
+    cpu:
+      limit: 1
+      guarantee: 1
