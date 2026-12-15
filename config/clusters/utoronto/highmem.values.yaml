@@ -2,8 +2,12 @@ nodePlaceholder:
   enabled: true
   nodeSelector:
     2i2c/hub-name:
-  replicas: 0
+  replicas: 15
 jupyterhub:
+  cull:
+    every: 300
+    # Cull after 4h of inactivity
+    timeout: 14400
   ingress:
     hosts: [highmem.datatools.utoronto.ca]
     tls:
@@ -18,3 +22,7 @@ jupyterhub:
     memory:
       limit: 8G
       guarantee: 8G
+    # Ensure exam fairness
+    cpu:
+      limit: 1
+      guarantee: 1
