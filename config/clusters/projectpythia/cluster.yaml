@@ -48,3 +48,5 @@ hubs:
   - pythia-binder.values.yaml
   - enc-binderhub-service-common.secret.values.yaml
   - enc-pythia-binder.secret.values.yaml
+  features:
+    usage_quotas: false

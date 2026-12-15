@@ -12,7 +12,7 @@ local features = templateArg('features');
 local is_staging = std.member(hub_name, 'staging');
 local is_binder = std.member(hub_name, 'binder');
 
-local enable_usage_quotas = !is_binder;
+local enable_usage_quotas = features.usage_quotas;
 
 local emitDaskHubCompatibleConfig(basehubConfig) =
   // Handle legacy 'daskhub' type hubs

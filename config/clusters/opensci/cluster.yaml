@@ -50,6 +50,8 @@ hubs:
   - small-binder.values.yaml
   - enc-imagebuilding-common.secret.values.yaml
   - enc-small-binder.secret.values.yaml
+  features:
+    usage_quotas: false
 - name: big-binder
   display_name: OpenSci Binder (Big)
   domain: hub.big.binder.opensci.2i2c.cloud
@@ -58,3 +60,5 @@ hubs:
   - big-binder.values.yaml
   - enc-imagebuilding-common.secret.values.yaml
   - enc-big-binder.secret.values.yaml
+  features:
+    usage_quotas: false
