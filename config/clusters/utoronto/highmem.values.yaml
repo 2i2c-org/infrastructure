@@ -2,7 +2,7 @@ nodePlaceholder:
   enabled: true
   nodeSelector:
     2i2c/hub-name:
-  replicas: 0
+  replicas: 15
 jupyterhub:
   cull:
     every: 300
