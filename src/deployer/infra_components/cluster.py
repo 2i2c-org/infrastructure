@@ -474,22 +474,21 @@ class Cluster:
         Any additional kwargs will be passed through to `utils.jsonnet.render_jsonnet`
         """
         render_args = {
-            "jsonnet_file": jsonnet_file,
             "provider": self.spec["provider"],
-            "cluster_name": (
-                self.spec["aws"]["clusterName"]
-                if self.spec["provider"] == "aws"
-                else self.spec["name"]
-            ),
+            "cluster_name": self.spec["name"],
         }
         render_args.update(kwargs)
+
         if self.spec["provider"] == "aws":
             render_args["account_id"] = self.spec["aws"]["account"]
             render_args["region"] = self.spec["aws"]["region"]
+            render_args["cluster_name"] = self.spec["aws"]["clusterName"]
         elif self.spec["provider"] == "gcp":
             render_args["account_id"] = self.spec["gcp"]["project"]
             render_args["region"] = self.spec["gcp"]["zone"]
         else:
             render_args["account_id"] = None
-        with render_jsonnet(**render_args) as rendered_file:
+            render_args["region"] = None
+
+        with render_jsonnet(jsonnet_file, **render_args) as rendered_file:
             yield rendered_file
