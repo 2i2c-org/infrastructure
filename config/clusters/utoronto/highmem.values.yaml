@@ -4,6 +4,12 @@ nodePlaceholder:
     2i2c/hub-name:
   replicas: 15
 jupyterhub:
+  scheduling:
+    userScheduler:
+      enabled: true
+  prePuller:
+    continuous:
+      enabled: true
   cull:
     every: 300
     # Cull after 4h of inactivity
