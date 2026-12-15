@@ -14,13 +14,6 @@ basehub:
           extra_authorize_params:
             # This isn't an actual URL, just a string. Must not have a trailing slash
             audience: https://api.earthscope.org
-      loadRoles:
-        user:
-          scopes:
-          - self
-          - users:activity!user
-          - access:services!service=usage-quota
-          - access:services!service=dask-gateway
     singleuser:
       extraEnv:
         SCRATCH_BUCKET: s3://earthscope-scratch/$(JUPYTERHUB_USER)
