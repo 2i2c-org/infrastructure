@@ -1,8 +1,10 @@
-local hub_name = std.extVar('VARS_2I2C_HUB_NAME');
-local cluster_name = std.extVar('VARS_2I2C_CLUSTER_NAME');
-local provider = std.extVar('VARS_2I2C_PROVIDER');
-local hub_domain = std.extVar('VARS_2I2C_HUB_DOMAIN');
-local account_id = std.extVar('VARS_2I2C_ACCOUNT_ID');
+local templateArg(name) = std.extVar(std.format('VARS_2I2C_%s', std.asciiUpper(name)));
+
+local hub_name = templateArg('hub_name');
+local cluster_name = templateArg('cluster_name');
+local provider = templateArg('provider');
+local hub_domain = templateArg('hub_domain');
+local account_id = templateArg('account_id');
 
 // Assume we are a staging hub if the word 'staging' is in the
 // name of the hub.

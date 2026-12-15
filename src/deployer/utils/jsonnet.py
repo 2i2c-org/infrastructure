@@ -2,6 +2,7 @@
 Utility functions for rendering .jsonnet files into .json files
 """
 
+import json
 import shlex
 import subprocess
 import sys
@@ -28,43 +29,18 @@ def validate_jsonnet_version():
 
 
 @contextmanager
-def render_jsonnet(
-    jsonnet_file: Path,
-    cluster_name: str,
-    provider: str,
-    region: str | None = None,
-    account_id: str | None = None,
-    hub_domain: str | None = None,
-    hub_name: str | None = None,
-):
+def render_jsonnet(jsonnet_file: Path, **kwargs):
     """
-    Provide path to rendered json file for given jsonnet file
-
-    The following global variables are passed as extVars to jsonnet:
-        - cluster_name
-        - provider
-        - account_id
-        - region
-        - hub_name (optional)
-        - hub_domain (optional)
-
-    Be careful in adding more arguments, as that may cause right to replicate issues.
+    Provide path to rendered json file for given jsonnet file, and any additional variables
     """
     command = [
         "jsonnet",
         "--jpath",
         str(jsonnet_file.parent),
-        "--ext-str",
-        f"VARS_2I2C_CLUSTER_NAME={cluster_name}",
     ]
-    if hub_name is not None:
-        command += ["--ext-str", f"VARS_2I2C_HUB_NAME={hub_name}"]
-    if hub_domain is not None:
-        command += ["--ext-str", f"VARS_2I2C_HUB_DOMAIN={hub_domain}"]
-    command += ["--ext-str", f"VARS_2I2C_PROVIDER={provider}"]
-    command += ["--ext-str", f"VARS_2I2C_ACCOUNT_ID={account_id}"]
-    if region:
-        command += ["--ext-str", f"VARS_2I2C_REGION={region}"]
+    for name, value in kwargs.items():
+        command.append("--ext-code")
+        command.append(f"VARS_2I2C_{name.upper()}={json.dumps(value)}")
 
     # Make the jsonnet file passed be an absolute path, but do not *resolve*
     # it - so symlinks are resolved by jsonnet rather than us. This is important
