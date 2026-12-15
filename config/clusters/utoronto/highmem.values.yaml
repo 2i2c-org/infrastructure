@@ -4,6 +4,12 @@ nodePlaceholder:
     2i2c/hub-name:
   replicas: 0
 jupyterhub:
+  cull:
+    every: 300
+    # Cull after 4h of inactivity
+    timeout: 14400
+    # No pods over 24h long
+    maxAge: 86400
   ingress:
     hosts: [highmem.datatools.utoronto.ca]
     tls:
