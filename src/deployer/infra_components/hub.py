@@ -89,6 +89,9 @@ class Hub:
         elif binderhub_service:
             self.imagebuilding = True
 
+        # FIXME: set defaults from schema instead of here
+        self.features = {"usage_quotas": True, **spec.get("features", {})}
+
     def deploy(self, chart_dir, dask_gateway_version, debug, dry_run):
         """
         Deploy this hub
@@ -132,7 +135,6 @@ class Hub:
             ) as values_files,
             ExitStack() as exit_stack,
         ):
-
             cmd = [
                 "helm",
                 "upgrade",
@@ -196,6 +198,7 @@ class Hub:
             jsonnet_file,
             hub_name=self.spec["name"],
             hub_domain=self.spec["domain"],
+            features=self.features,
             **kwargs,
         ) as rendered_file:
             yield rendered_file

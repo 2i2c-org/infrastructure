@@ -5,6 +5,7 @@ local cluster_name = templateArg('cluster_name');
 local provider = templateArg('provider');
 local hub_domain = templateArg('hub_domain');
 local account_id = templateArg('account_id');
+local features = templateArg('features');
 
 // Assume we are a staging hub if the word 'staging' is in the
 // name of the hub.
