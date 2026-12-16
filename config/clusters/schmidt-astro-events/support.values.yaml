@@ -48,7 +48,7 @@ nvidiaDevicePlugin:
 # Turn on GZip compression
 nginx-ingress:
   controller:
-    configMap:
+    config:
       entries:
         http-snippets: |
           gzip on;
