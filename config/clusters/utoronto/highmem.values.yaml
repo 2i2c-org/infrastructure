@@ -2,7 +2,7 @@ nodePlaceholder:
   enabled: true
   nodeSelector:
     2i2c/hub-name:
-  replicas: 15
+  replicas: 0
 jupyterhub:
   scheduling:
     userScheduler:
