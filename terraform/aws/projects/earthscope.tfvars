@@ -16,18 +16,16 @@ default_budget_alert = {
 
 ebs_volumes = {
   "staging" = {
-    size        = 30
-    type        = "gp3"
-    name_suffix = "staging"
-    tags        = { "2i2c:hub-name" : "staging" }
+    size = 30
+    type = "gp3"
+
   },
   "prod" = {
-    size        = 4096 # 4TiB
-    type        = "gp3"
-    iops        = 5000
-    throughput  = 250
-    name_suffix = "prod"
-    tags        = { "2i2c:hub-name" : "prod" }
+    size       = 4096 # 4TiB
+    type       = "gp3"
+    iops       = 5000
+    throughput = 250
+
   },
 }
 
@@ -41,15 +39,15 @@ disable_cluster_wide_filestore = true
 user_buckets = {
   "scratch-staging" : {
     "delete_after" : 7,
-    "tags" : { "2i2c:hub-name" : "staging" },
+    "hub_name" : "staging",
   },
   "scratch" : {
     "delete_after" : 7,
-    "tags" : { "2i2c:hub-name" : "prod" },
+    "hub_name" : "prod",
   },
   "scratch-binder" : {
     "delete_after" : 1,
-    "tags" : { "2i2c:hub-name" : "binder" },
+    "hub_name" : "binder",
   },
 }
 

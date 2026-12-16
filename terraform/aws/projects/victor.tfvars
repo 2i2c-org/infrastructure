@@ -10,11 +10,11 @@ default_budget_alert = {
 user_buckets = {
   "scratch-staging" : {
     "delete_after" : 7,
-    "tags" : { "2i2c:hub-name" : "staging" }
+    "hub_name" : "staging"
   },
   "scratch" : {
     "delete_after" : 7,
-    "tags" : { "2i2c:hub-name" : "prod" }
+    "hub_name" : "prod"
   },
 }
 hub_cloud_permissions = {
@@ -27,10 +27,9 @@ hub_cloud_permissions = {
 }
 ebs_volumes = {
   "staging" = {
-    size        = 10 # in GB
-    type        = "gp3"
-    name_suffix = "staging"
-    tags        = { "2i2c:hub-name" : "staging" }
+    size = 10 # in GB
+    type = "gp3"
+
   }
   "prod" = {
     size        = 1520 # in GB

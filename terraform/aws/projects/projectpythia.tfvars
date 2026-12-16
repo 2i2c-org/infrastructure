@@ -14,7 +14,7 @@ disable_cluster_wide_filestore = true
 user_buckets = {
   "placeholder-bucket-staging" : {
     "delete_after" : 7,
-    "tags" : { "2i2c:hub-name" : "staging" },
+    "hub_name" : "staging",
   },
 }
 
@@ -28,15 +28,13 @@ enable_nfs_backup = true
 
 ebs_volumes = {
   "staging" = {
-    size        = 10 # in GB
-    type        = "gp3"
-    name_suffix = "staging"
-    tags        = { "2i2c:hub-name" : "staging" }
+    size = 10 # in GB
+    type = "gp3"
+
   }
   "prod" = {
-    size        = 100 # in GB
-    type        = "gp3"
-    name_suffix = "prod"
-    tags        = { "2i2c:hub-name" : "prod" }
+    size = 100 # in GB
+    type = "gp3"
+
   }
 }

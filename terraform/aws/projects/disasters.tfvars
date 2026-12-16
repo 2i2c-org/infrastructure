@@ -7,12 +7,12 @@ enable_nfs_backup = true
 user_buckets = {
   "scratch-staging" : {
     "delete_after" : 7,
-    "tags" : { "2i2c:hub-name" : "staging" },
+    "hub_name" : "staging",
   },
 
   "scratch-prod" : {
     "delete_after" : 7,
-    "tags" : { "2i2c:hub-name" : "prod" },
+    "hub_name" : "prod",
   },
 }
 
@@ -217,10 +217,9 @@ hub_cloud_permissions = {
 
 ebs_volumes = {
   "staging" = {
-    size        = 110
-    type        = "gp3"
-    name_suffix = "staging"
-    tags        = { "2i2c:hub-name" : "staging" }
+    size = 110
+    type = "gp3"
+
   },
   "prod" = {
     size        = 2500 # 2.5TB

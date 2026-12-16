@@ -9,7 +9,7 @@ default_budget_alert = {
 user_buckets = {
   "scratch-binder" : {
     "delete_after" : 1,
-    "tags" : { "2i2c:hub-name" : "binder" },
+    "hub_name" : "binder",
   },
 }
 
