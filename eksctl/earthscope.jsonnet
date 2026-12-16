@@ -17,11 +17,11 @@ local c = cluster.withNodeGroupConfigOverride(
         daskInstanceTypes=[
           // Allow for a range of spot instance types
           [
-            'r5.xlarge',
-            'r6i.xlarge',
-            'r7i.xlarge',
-            'r8i.xlarge',
-            'r8i-flex.xlarge',
+            'r5.4xlarge',
+            'r6i.4xlarge',
+            'r7i.4xlarge',
+            'r8i.4xlarge',
+            'r8i-flex.4xlarge',
           ],
         ],
         hubs=['staging', 'prod', 'binder'],
