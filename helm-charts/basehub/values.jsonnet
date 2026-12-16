@@ -230,11 +230,6 @@ local daskGatewayConfig =
           },
         },
       },
-      extraConfig: {
-        '00-limit-workers': |||
-          c.KubeClusterConfig.cluster_max_workers = 4
-        |||,
-      },
     },
   } else {};
 

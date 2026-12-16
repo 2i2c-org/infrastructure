@@ -318,6 +318,8 @@ dask-gateway:
         # with the user exposed option idle_timeout_minutes's default value
         # configured above
         c.KubeClusterConfig.idle_timeout = 1800
+      limit-workers: |
+          c.KubeClusterConfig.cluster_max_workers = 10
     prefix: "/services/dask-gateway" # Users connect to the Gateway through the JupyterHub service.
     auth:
       type: jupyterhub # Use JupyterHub to authenticate with Dask Gateway
