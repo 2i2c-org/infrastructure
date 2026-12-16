@@ -603,6 +603,15 @@ local scratchDiskVACConfigMapping = {
               continue: false,
             },
             {
+              receiver: 'earthscope-pager',
+              matchers: [
+                'cluster =~ .*earthscope.*',
+                'alertname =~ .*',
+              ],
+              // if this one matches, don't check sub-sequent routes
+              continue: false,
+            },
+            {
               receiver: 'known-storage-outage-pager',
               matchers: [
                 'cluster =~ .*',
