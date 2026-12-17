@@ -80,8 +80,8 @@ resource "aws_iam_role_policy" "exporter_fluent_bit_cloudwatch" {
         ],
 
         Resource = [
-          "arn:${data.aws_partition.current.partition}:logs:${var.region}:${data.aws_caller_identity.current.account_id}:log-group/${aws_cloudwatch_log_group.fluent_bit_log_group[each.key].name}",
-          "arn:${data.aws_partition.current.partition}:logs:${var.region}:${data.aws_caller_identity.current.account_id}:log-group/${aws_cloudwatch_log_group.fluent_bit_log_group[each.key].name}:*",
+          "arn:${data.aws_partition.current.partition}:logs:${var.region}:${data.aws_caller_identity.current.account_id}:log-group/${aws_cloudwatch_log_group.fluent_bit[each.key].name}",
+          "arn:${data.aws_partition.current.partition}:logs:${var.region}:${data.aws_caller_identity.current.account_id}:log-group/${aws_cloudwatch_log_group.fluent_bit[each.key].name}:*",
         ],
       },
     ]
