@@ -101,7 +101,7 @@ To enable dask-gateway support on a hub, the following configuration changes nee
 ## To an existing cluster
 
 ```{note}
-Deviating from the default machine types/instance types below may lead to unexpected behaviour due to inconsistent resource allocations presented to the user the cluster options form defined in `basehub.dask-gateway.gateway.extraConfig.optionHandler`.
+Deviating from the default machine types/instance types below may lead to unexpected behaviour due to inconsistent resource allocations presented to the user in the cluster options form defined in `basehub.dask-gateway.gateway.extraConfig.optionHandler`.
 ```
 
 ## GCP
