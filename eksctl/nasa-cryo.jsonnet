@@ -1,4 +1,11 @@
 local cluster = import './libsonnet/cluster.jsonnet';
+local costTags = import './libsonnet/cost-tags.jsonnet';
+
+local costTagsScheme = costTags.buildDefaultCostTags(true) + costTags.adaptExternalCostTags(
+  clusterName=['Project'],
+  hubName=['SubProject'],
+  purpose=['Group'],
+);
 
 local c = cluster.makeCluster(
   name='nasa-cryo',
@@ -25,8 +32,8 @@ local c = cluster.makeCluster(
       instanceType: 'g4dn.xlarge',
     },
   ],
-  // FIXME: once there are no users on the older generation nodes, delete them with:
-  // eksctl delete nodegroup --config-file=$cluster.eksctl.yaml --only-missing --approve
-  nodeGroupGenerations=['a']
+  // FIXME: delete generation a
+  nodeGroupGenerations=['a', 'b'],
+  costTagsScheme=costTagsScheme
 );
 c

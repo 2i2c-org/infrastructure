@@ -27,7 +27,7 @@ enable_nfs_backup = true
 {% for hub in hubs %}
 #   "scratch-{{ hub }}" : {
 #     "delete_after" : 7,
-#     "tags" : { "2i2c:hub-name" : "{{ hub }}" },
+#     "hub_name": "{{ hub }}",
 #   },
 {% endfor %}
 

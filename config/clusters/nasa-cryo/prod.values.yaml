@@ -1,4 +1,11 @@
 basehub:
+  hubDBStorageClass:
+    aws:
+      name: &storageClass gp3-rwo-retain-prod
+      parameters:
+        tagSpecification_4: 2i2c:hub-name=prod
+        tagSpecification_5: JHCM:HubName=prod
+        tagSpecification_6: SubProject=prod
   nfs:
     pv:
       serverIP: 10.100.102.109

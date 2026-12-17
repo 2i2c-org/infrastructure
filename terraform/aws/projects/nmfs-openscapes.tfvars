@@ -12,22 +12,19 @@ enable_jupyterhub_cost_tags       = true
 disable_cluster_wide_filestore = true
 ebs_volumes = {
   "staging" = {
-    size        = 1
-    type        = "gp3"
-    name_suffix = "staging"
-    tags        = { "2i2c:hub-name" : "staging" }
+    size = 1
+    type = "gp3"
+
   },
   "prod" = {
-    size        = 512
-    type        = "gp3"
-    name_suffix = "prod"
-    tags        = { "2i2c:hub-name" : "prod" }
+    size = 512
+    type = "gp3"
+
   },
   "workshop" = {
-    size        = 200
-    type        = "gp3"
-    name_suffix = "workshop"
-    tags        = { "2i2c:hub-name" : "workshop" }
+    size = 200
+    type = "gp3"
+
   },
 }
 enable_nfs_backup = true
@@ -35,29 +32,29 @@ enable_nfs_backup = true
 user_buckets = {
   "scratch-staging" : {
     "delete_after" : 7,
-    "tags" : { "2i2c:hub-name" : "staging" },
+    "hub_name" : "staging",
   },
   "scratch" : {
     "delete_after" : 7,
-    "tags" : { "2i2c:hub-name" : "prod" },
+    "hub_name" : "prod",
   },
   "scratch-workshop" : {
     "delete_after" : 7,
-    "tags" : { "2i2c:hub-name" : "workshop" },
+    "hub_name" : "workshop",
   },
   "persistent-staging" : {
-    "tags" : { "2i2c:hub-name" : "staging" },
+    "hub_name" : "staging",
   },
   "persistent" : {
-    "tags" : { "2i2c:hub-name" : "prod" },
+    "hub_name" : "prod",
   },
   "persistent-workshop" : {
     "delete_after" : null,
-    "tags" : { "2i2c:hub-name" : "workshop" },
+    "hub_name" : "workshop",
   },
   "scratch-noaa-only" : {
     "delete_after" : 7,
-    "tags" : { "2i2c:hub-name" : "noaa-only" },
+    "hub_name" : "noaa-only",
   },
   "prod-homedirs-archive" : {
     "archival_storageclass_after" : 3,

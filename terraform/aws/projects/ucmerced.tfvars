@@ -32,12 +32,12 @@ enable_nfs_backup = true
 
 #   "scratch-staging" : {
 #     "delete_after" : 7,
-#     "tags" : { "2i2c:hub-name" : "staging" },
+#     "hub_name": "staging",
 #   },
 
 #   "scratch-prod" : {
 #     "delete_after" : 7,
-#     "tags" : { "2i2c:hub-name" : "prod" },
+#     "hub_name": "prod",
 #   },
 
 

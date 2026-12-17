@@ -9,16 +9,16 @@ default_budget_alert = {
 user_buckets = {
   "scratch-staging" : {
     "delete_after" : 7,
-    "tags" : { "2i2c:hub-name" : "staging" },
+    "hub_name" : "staging",
   },
   "scratch" : {
     "delete_after" : 7,
     "extra_read_only_principals" : ["arn:aws:iam::916098889494:role/maap-staging", "arn:aws:iam::916098889494:role/maap-prod"],
-    "tags" : { "2i2c:hub-name" : "prod" },
+    "hub_name" : "prod",
   },
   "scratch-binder" : {
     "delete_after" : 1,
-    "tags" : { "2i2c:hub-name" : "binder" },
+    "hub_name" : "binder",
   },
 }
 
@@ -254,10 +254,9 @@ hub_cloud_permissions = {
 
 ebs_volumes = {
   "staging" = {
-    size        = 110
-    type        = "gp3"
-    name_suffix = "staging"
-    tags        = { "2i2c:hub-name" : "staging" }
+    size = 110
+    type = "gp3"
+
   },
   "prod" = {
     size        = 2815 # 2.815TB

@@ -1,4 +1,12 @@
 basehub:
+  hubDBStorageClass:
+    aws:
+      enabled: true
+      parameters:
+        type: gp3
+        tagSpecification_1: 2i2c.org/cluster-name=nasa-cryo
+        tagSpecification_2: JHCM:ClusterName=nasa-cryo
+        tagSpecification_3: Project=nasa-cryo
   nfs:
     enabled: true
     pv:

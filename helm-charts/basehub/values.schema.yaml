@@ -17,7 +17,31 @@ required:
   - global
   - jupyterhub
   - userServiceAccount
+  - hubDBStorageClass
 properties:
+  hubDBStorageClass:
+    type: object
+    additionalProperties: false
+    properties:
+      aws: &storageClassDef
+        type: object
+        required: [enabled]
+        if:
+          properties:
+            enabled:
+              const: true
+        then:
+          additionalProperties: false
+          properties:
+            enabled:
+              type: boolean
+            name:
+              type: string
+            parameters:
+              type: object
+          required: [name]
+      gke: *storageClassDef
+
   userServiceAccount:
     type: object
     additionalProperties: false

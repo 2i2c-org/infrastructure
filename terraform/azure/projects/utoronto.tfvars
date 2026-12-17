@@ -51,17 +51,6 @@ node_pools = {
 
   user : [
     {
-      name : "usere8sv5d",
-      vm_size : "Standard_E8s_v5",
-      os_disk_size_gb : 200,
-      kubelet_disk_type : "OS",
-      min : 0,
-      max : 20,
-
-      kubernetes_version : "1.34.1",
-      taints : ["old_k8s_version=manual-phaseout:NoSchedule"]
-    },
-    {
       name : "usere8sv5a",
       vm_size : "Standard_E8s_v5",
       os_disk_size_gb : 200,

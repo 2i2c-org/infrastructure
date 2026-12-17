@@ -1,0 +1,15 @@
+# https://docs.aws.amazon.com/eks/latest/userguide/ebs-csi.html
+# has more information about setting up StorageClass for AWS EBS CSI Driver,
+# for use in AWS environments.
+{{- if .Values.storageClass.aws.enabled }}
+allowVolumeExpansion: true
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: {{ .Values.storageClass.aws.name }}
+parameters: {{ .Values.storageClass.aws.parameters | toJson }}
+provisioner: ebs.csi.aws.com
+# Don't delete the backing disk when the PVC is deleted
+reclaimPolicy: Retain
+volumeBindingMode: WaitForFirstConsumer
+{{- end }}

@@ -1,4 +1,4 @@
-prometheusStorageClass:
+storageClass:
   gke:
     enabled: true
 

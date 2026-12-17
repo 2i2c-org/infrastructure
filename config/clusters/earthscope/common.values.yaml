@@ -192,7 +192,7 @@ basehub:
                 display_name: GMT Course
                 slug: gmt-course
                 kubespawner_override:
-                  image: public.ecr.aws/earthscope-dev/geolab/gmt:latest
+                  image: public.ecr.aws/earthscope/geolab-gmt/geolab-gmt:latest
               geolab-sfg:
                 display_name: SeaFloor Geodesy
                 slug: geolab-sfg
