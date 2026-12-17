@@ -11,12 +11,14 @@ storageClass:
     parameters:
       tagSpecification_1: 2i2c.org/cluster-name=nasa-cryo
       tagSpecification_2: JHCM:ClusterName=nasa-cryo
-      tagSpecification_3: 2i2c.org/hub-name=support
-      tagSpecification_4: JHCM:HubName=support
+      tagSpecification_3: Project=nasa-cryo
+      tagSpecification_4: 2i2c:hub-name=support
+      tagSpecification_5: JHCM:HubName=support
+      tagSpecification_6: SubProject=support
 
 grafana:
-  persistence:
-    storageClassName: *storageClass
+#  persistence:
+#    storageClassName: *storageClass
 
   grafana.ini:
     server:
@@ -34,11 +36,11 @@ grafana:
 
 prometheus:
   alertManager:
-    persistence:
-      storageClass: *storageClass
+#    persistence:
+#      storageClass: *storageClass
   server:
-    persistentVolume:
-      storageClass: *storageClass
+#    persistentVolume:
+#      storageClass: *storageClass
     ingress:
       enabled: true
       hosts:
