@@ -339,31 +339,20 @@ variable "external_cost_tags" {
 }
 
 variable "exporter" {
-  type = map(object({
-    enabled       = bool
-    sa_name       = string
-    aws_role_name = string
-  }))
-  default = {
-    "events" : {
-      enabled       = false,
-      sa_name       = "support-fluent-bit",
-      aws_role_name = "k8s_event_exporter_cloudwatch"
-    },
-    "logs" : {
-      enabled       = false,
-      sa_name       = "fluent-bit-collector-logs",
-      aws_role_name = "k8s_logs_exporter_cloudwatch"
-    }
-  }
+  type = object({
+    events = optional(object({
+      enabled       = optional(bool, false)
+      sa_name       = optional(string, "support-fluent-bit")
+      aws_role_name = optional(string, "k8s_event_exporter_cloudwatch")
+    }), {})
 
-  validation {
-    condition = alltrue([
-      for exporter, _ in var.exporter : contains(["events", "logs"], exporter)
-    ])
-    error_message = "exporter must be one of: events, logs"
-  }
-
+    logs = optional(object({
+      enabled       = optional(bool, false)
+      sa_name       = optional(string, "fluent-bit-collector-logs")
+      aws_role_name = optional(string, "k8s_logs_exporter_cloudwatch")
+    }), {})
+  })
+  default     = {}
   description = <<-EOT
   Create IAM roles letting the support chart's fluent-bit various installations
   export to CloudWatch Logs. Currently exporting events and logs is supported.
