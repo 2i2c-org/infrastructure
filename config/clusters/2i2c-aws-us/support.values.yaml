@@ -41,7 +41,7 @@ nvidiaDevicePlugin:
     enabled: true
 
 fluent-bit:
-  enabled: false
+  enabled: true
 
 fluent-bit-collector-logs:
-  enabled: false
+  enabled: true

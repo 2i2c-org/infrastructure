@@ -230,7 +230,6 @@ enable_jupyterhub_cost_monitoring = true
 
 exporter = {
   "events" : {
-    sa_name   = "support-fluent-bit"
-    log_group = "/2i2c/maap/k8s-events"
+    sa_name = "support-fluent-bit"
   }
 }

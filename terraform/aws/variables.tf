@@ -340,10 +340,22 @@ variable "external_cost_tags" {
 
 variable "exporter" {
   type = map(object({
-    sa_name   = string
-    log_group = string
+    enabled       = bool
+    sa_name       = string
+    aws_role_name = string
   }))
-  default = {}
+  default = {
+    "events" : {
+      enabled       = false,
+      sa_name       = "support-fluent-bit",
+      aws_role_name = "k8s_event_exporter_cloudwatch"
+    },
+    "logs" : {
+      enabled       = false,
+      sa_name       = "fluent-bit-collector-logs",
+      aws_role_name = "k8s_logs_exporter_cloudwatch"
+    }
+  }
 
   validation {
     condition = alltrue([

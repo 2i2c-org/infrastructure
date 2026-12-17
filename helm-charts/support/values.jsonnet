@@ -524,11 +524,11 @@ local configFluentBitEvents = {
           Name cloudwatch_logs
           Match *
           region %s
-          log_group_name k8s-events
+          log_group_name /2i2c/%s/k8s-events
           log_stream_name events
           auto_create_group On
           log_retention_days 7
-    ||| % region,
+    ||| % region % cluster_name,
   },
 };
 
@@ -539,12 +539,12 @@ local configFluentBitCollectorLogs = {
     } else {},
     name: 'fluent-bit-collector-logs',
   },
-  pipelines: {
+  pipeline: {
     outputs: [{
       name: 'cloudwatch_logs',
       match: '*',
       region: region,
-      log_group_name: '/2i2c/%s/k8-pod-logs' % cluster_name,
+      log_group_name: '/2i2c/%s/fluent-bit/k8s-logs' % cluster_name,
       auto_create_group: 'on',
       log_retention_days: 7,
     }],

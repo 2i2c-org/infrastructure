@@ -6,10 +6,20 @@ locals {
   eks_oidc_provider = replace(data.aws_eks_cluster.cluster.identity[0].oidc[0].issuer, "https://", "")
 }
 
+resource "aws_cloudwatch_log_group" "fluent_bit_log_group" {
+  for_each = var.exporter
+  name     = "2i2c/${var.cluster_name}/k8s-${each.key}"
+
+  retention_in_days = 7
+  tags = {
+    Application = "fluent-bit-${each.key}"
+  }
+}
+
 resource "aws_iam_role" "exporter_cloudwatch_role" {
   for_each = var.exporter
 
-  name = each.key == "events" ? "k8s_event_exporter_cloudwatch" : "k8s_${each.key}_exporter_cloudwatch"
+  name = each.value.aws_role_name
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -43,7 +53,7 @@ resource "aws_iam_role_policy" "exporter_cloudwatch_policy" {
     Statement = [
       {
         Effect = "Allow",
-        Action = each.key == "event" ? [
+        Action = each.key == "events" ? [
           "logs:CreateLogGroup",
           "logs:CreateLogStream",
           "logs:PutLogEvents",
@@ -61,8 +71,8 @@ resource "aws_iam_role_policy" "exporter_cloudwatch_policy" {
         ],
 
         Resource = [
-          "arn:${data.aws_partition.current.partition}:logs:${var.region}:${data.aws_caller_identity.current.account_id}:log-group:${each.value.log_group}",
-          "arn:${data.aws_partition.current.partition}:logs:${var.region}:${data.aws_caller_identity.current.account_id}:log-group:${each.value.log_group}:*",
+          "arn:${data.aws_partition.current.partition}:logs:${var.region}:${data.aws_caller_identity.current.account_id}:log-group/${aws_cloudwatch_log_group.fluent_bit_log_group[each.key].name}",
+          "arn:${data.aws_partition.current.partition}:logs:${var.region}:${data.aws_caller_identity.current.account_id}:log-group/${aws_cloudwatch_log_group.fluent_bit_log_group[each.key].name}:*",
         ],
       },
     ]

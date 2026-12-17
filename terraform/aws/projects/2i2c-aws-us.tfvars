@@ -80,8 +80,10 @@ ebs_volumes = {
 enable_nfs_backup = true
 
 exporter = {
-  "events" : {
-    sa_name   = "support-fluent-bit"
-    log_group = "k8s-events"
+  "events" = {
+    enabled = true
+  }
+  "logs" = {
+    enabled = true
   }
 }
