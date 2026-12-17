@@ -1,7 +1,9 @@
+local costTags = import 'cost-tags.jsonnet';
 local escapeName(name) = std.strReplace(name, '.', '-');
 local lowerCaseLetter(i) = std.char(97 + i);
 // Build 63-char (max) name with untouched generation.
 local buildName(parts, generation) = std.join('-', parts)[:63 - 1 - std.length(generation)] + '-' + generation;
+local defaultCostTagsScheme = costTags.buildDefaultCostTags(enableLegacyScheme=true);
 
 {
   /**
@@ -33,7 +35,8 @@ local buildName(parts, generation) = std.join('-', parts)[:63 - 1 - std.length(g
     extraTaints=[],
     extraTags={},
     extraKubeletConfig=null,
-    spot=false
+    spot=false,
+    costTagsScheme=defaultCostTagsScheme,
   ):: {
     /**
      Generate EC2 resource tags representing node labels that cluster autoscaler's autodiscovery understands
@@ -84,14 +87,7 @@ local buildName(parts, generation) = std.join('-', parts)[:63 - 1 - std.length(g
       '2i2c/node-group-generation': generation,
     } + extraLabels,
     taints: extraTaints,
-    tags: makeCaLabelTags(self.labels) + makeCaTaintTags(self.taints) + {
-      ManagedBy: '2i2c',
-      '2i2c.org/cluster-name': clusterName,
-
-      // Newer style tags for JHCM
-      'JHCM:Attributable': 'true',
-      'JHCM:ClusterName': clusterName,
-    } + extraTags,
+    tags: makeCaLabelTags(self.labels) + makeCaTaintTags(self.taints) + costTags.buildClusterCostTags(costTagsScheme, clusterName) + extraTags,
     [if spot then 'spot']: true,
   } + (
     // Allow custom kubelet config
@@ -119,7 +115,8 @@ local buildName(parts, generation) = std.join('-', parts)[:63 - 1 - std.length(g
     generation,
     minSize,
     maxSize,
-    extraTags={}
+    extraTags={},
+    costTagsScheme=defaultCostTagsScheme,
   ):: $.makeNodeGroup(
     clusterName=clusterName,
     namePrefix='core',
@@ -129,13 +126,11 @@ local buildName(parts, generation) = std.join('-', parts)[:63 - 1 - std.length(g
       'hub.jupyter.org/node-purpose': 'core',
       'k8s.dask.org/node-purpose': 'core',
     },
-    extraTags={
-      '2i2c:node-purpose': 'core',
-      'JHCM:Purpose': 'core',
-    } + extraTags,
+    extraTags=costTags.buildCoreNodeGroupCostTags(costTagsScheme) + extraTags,
     minSize=minSize,
     maxSize=maxSize,
-    generation=generation
+    generation=generation,
+    costTagsScheme=costTagsScheme,
   ) + {
     iam: {
       withAddonPolicies: {
@@ -157,7 +152,8 @@ local buildName(parts, generation) = std.join('-', parts)[:63 - 1 - std.length(g
     extraLabels={},
     extraTaints=[],
     extraTags={},
-    spot=false
+    spot=false,
+    costTagsScheme=defaultCostTagsScheme,
   ):: $.makeNodeGroup(
     clusterName,
     'nb-%s' % [hubName],
@@ -183,15 +179,11 @@ local buildName(parts, generation) = std.join('-', parts)[:63 - 1 - std.length(g
         effect: 'NoSchedule',
       },
     ] + extraTaints,
-    extraTags={
-      '2i2c:node-purpose': 'user',
-      '2i2c:hub-name': hubName,
-      'JHCM:Purpose': 'user',
-      'JHCM:HubName': hubName,
-    } + extraTags,
+    extraTags=costTags.buildNotebookNodeGroupCostTags(costTagsScheme, hubName) + extraTags,
     extraKubeletConfig={
       singleProcessOOMKill: true,
     },
+    costTagsScheme=costTagsScheme,
   ) + {
     _kind:: 'notebook',
     _hubName:: hubName,
@@ -210,6 +202,7 @@ local buildName(parts, generation) = std.join('-', parts)[:63 - 1 - std.length(g
     extraTaints=[],
     extraTags={},
     spot=false,
+    costTagsScheme=defaultCostTagsScheme,
   ):: $.makeNotebookCPUNodeGroup(
     clusterName=clusterName,
     hubName=hubName,
@@ -226,14 +219,14 @@ local buildName(parts, generation) = std.join('-', parts)[:63 - 1 - std.length(g
     extraTags={
       'k8s.io/cluster-autoscaler/node-template/resources/nvidia.com/gpu': std.toString(gpuCount),
     } + extraTags,
-
     extraTaints=[
       {
         key: 'nvidia.com/gpu',
         value: 'present',
         effect: 'NoSchedule',
       },
-    ] + extraTaints
+    ] + extraTaints,
+    costTagsScheme=costTagsScheme,
   ) + (
     // Turn off fabric on GPU nodes, as they are not nvswitch devices
     if gpuType == 'nvidia-tesla-t4' then {
@@ -255,6 +248,7 @@ local buildName(parts, generation) = std.join('-', parts)[:63 - 1 - std.length(g
     extraTaints=[],
     extraTags={},
     spot=true,
+    costTagsScheme=defaultCostTagsScheme,
   ):: $.makeNodeGroup(
         clusterName,
         'dask-%s' % [hubName],
@@ -281,14 +275,11 @@ local buildName(parts, generation) = std.join('-', parts)[:63 - 1 - std.length(g
             effect: 'NoSchedule',
           },
         ] + extraTaints,
-        extraTags={
-          '2i2c:node-purpose': 'worker',
-          'JHCM:Purpose': 'dask-worker',
-          'JHCM:HubName': hubName,
-        } + extraTags,
+        extraTags=costTags.buildDaskNodeGroupCostTags(costTagsScheme, hubName) + extraTags,
         extraKubeletConfig={
           singleProcessOOMKill: true,
         },
+        costTagsScheme=costTagsScheme,
       ) +
       {
         _kind:: 'dask-worker',
@@ -318,21 +309,17 @@ local buildName(parts, generation) = std.join('-', parts)[:63 - 1 - std.length(g
     nodeGroupGenerations=[],
     regionSize=3,
     extraTags={},
-    extraAddons=[]
+    extraAddons=[],
+    costTagsScheme=defaultCostTagsScheme,
   ):: {
     apiVersion: 'eksctl.io/v1alpha5',
     kind: 'ClusterConfig',
+    local clusterTags = costTags.buildClusterCostTags(costTagsScheme, name) + extraTags,
     metadata+: {
       name: name,
       region: region,
       version: version,
-      tags+: {
-        ManagedBy: '2i2c',
-        '2i2c.org/cluster-name': name,
-
-        'JHCM:Attributable': 'true',
-        'JHCM:ClusterName': name,
-      } + extraTags,
+      tags+: clusterTags,
     },
     availabilityZones: ['%s%s' % [region, lowerCaseLetter(i)] for i in std.range(0, regionSize - 1)],
     iam: {
@@ -345,12 +332,7 @@ local buildName(parts, generation) = std.join('-', parts)[:63 - 1 - std.length(g
       },
     },
     addons: [
-      { version: 'latest', tags: {
-        ManagedBy: '2i2c',
-        '2i2c.org/cluster-name': name,
-        'JHCM:Attributable': 'true',
-        'JHCM:ClusterName': name,
-      } + extraTags } + addon
+      { version: 'latest', tags: clusterTags } + addon
       for addon in
         [
           { name: 'coredns' },
@@ -394,7 +376,8 @@ local buildName(parts, generation) = std.join('-', parts)[:63 - 1 - std.length(g
         // We only want 1 core node running.
         // For clusters where we want more, it should be a manual override
         maxSize=1,
-        extraTags=extraTags
+        extraTags=extraTags,
+        costTagsScheme=costTagsScheme,
       )
       for generation in nodeGroupGenerations
     ] + [
@@ -408,6 +391,7 @@ local buildName(parts, generation) = std.join('-', parts)[:63 - 1 - std.length(g
         maxSize=100,
         extraTags=extraTags,
         extraLabels={ 'k8s.dask.org/node-purpose': 'scheduler' },
+        costTagsScheme=costTagsScheme,
       )
       for hubName in hubs
       for instanceType in notebookCPUInstanceTypes
@@ -428,7 +412,8 @@ local buildName(parts, generation) = std.join('-', parts)[:63 - 1 - std.length(g
         generation=generation,
         minSize=0,
         maxSize=10,
-        extraTags=extraTags
+        extraTags=extraTags,
+        costTagsScheme=costTagsScheme,
       )
       for hubName in hubs
       for gpuConfig in notebookGPUNodeGroups
@@ -443,7 +428,8 @@ local buildName(parts, generation) = std.join('-', parts)[:63 - 1 - std.length(g
         generation=generation,
         minSize=0,
         maxSize=100,
-        extraTags=extraTags
+        extraTags=extraTags,
+        costTagsScheme=costTagsScheme,
       )
       for hubName in hubs
       for instanceType in daskInstanceTypes

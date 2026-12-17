@@ -8,10 +8,9 @@ enable_efs_backup = false
 enable_nfs_backup = true
 ebs_volumes = {
   "staging" = {
-    size        = 100 # in GB
-    type        = "gp3"
-    name_suffix = "staging"
-    tags        = { "2i2c:hub-name" : "staging" }
+    size = 100 # in GB
+    type = "gp3"
+
   },
   "prod" = {
     size        = 530 # in GB
@@ -21,37 +20,36 @@ ebs_volumes = {
     tags        = { "2i2c:hub-name" : "prod" }
   },
   "workshop" = {
-    size        = 100 # in GB
-    type        = "gp3"
-    name_suffix = "workshop"
-    tags        = { "2i2c:hub-name" : "workshop" }
+    size = 100 # in GB
+    type = "gp3"
+
   }
 }
 
 user_buckets = {
   "scratch-staging" : {
     "delete_after" : 7,
-    "tags" : { "2i2c:hub-name" : "staging" },
+    "hub_name" : "staging",
   },
   "scratch-prod" : {
     "delete_after" : 7,
-    "tags" : { "2i2c:hub-name" : "prod" },
+    "hub_name" : "prod",
   },
   "scratch-workshop" : {
     "delete_after" : 7,
-    "tags" : { "2i2c:hub-name" : "workshop" },
+    "hub_name" : "workshop",
   },
   "persistent-staging" : {
-    "tags" : { "2i2c:hub-name" : "staging" },
+    "hub_name" : "staging",
   },
   "persistent-prod" : {
-    "tags" : { "2i2c:hub-name" : "prod" },
+    "hub_name" : "prod",
   },
   "persistent-prod-large" : {
-    "tags" : { "2i2c:hub-name" : "prod" },
+    "hub_name" : "prod",
   },
   "persistent-workshop" : {
-    "tags" : { "2i2c:hub-name" : "workshop" },
+    "hub_name" : "workshop",
   },
 }
 
