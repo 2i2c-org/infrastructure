@@ -100,6 +100,10 @@ To enable dask-gateway support on a hub, the following configuration changes nee
 (howto:features:daskhub)=
 ## To an existing cluster
 
+```{note}
+Deviating from the default machine types/instance types below may lead to unexpected behaviour due to inconsistent resource allocations presented to the user in the cluster options form defined in `basehub.dask-gateway.gateway.extraConfig.optionHandler`.
+```
+
 ## GCP
 
 Setting up dask nodepools with terraform can be done by adding the following to the cluster's terraform config file:

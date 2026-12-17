@@ -275,6 +275,28 @@ local makeNewUsersAlert = function(
   },
 };
 
+local makeDaskUsageAlert = function(
+  summary,
+  severity,
+                           ) {
+  alert: 'Significant Dask Usage - Dask worker node count in ' + cluster_name + ' >= 10 for over 30 minutes',
+  expr: |||
+    count(
+      group(
+        kube_node_labels{label_k8s_dask_org_node_purpose="worker"}
+      ) by (node, label_alpha_eksctl_io_nodegroup_name, label_cloud_google_com_gke_nodepool, label_kubernetes_azure_com_agentpool)
+    ) by (label_alpha_eksctl_io_nodegroup_name, label_cloud_google_com_gke_nodepool, label_kubernetes_azure_com_agentpool) >= 10
+  |||,
+  'for': '30m',
+  labels: {
+    cluster: cluster_name,
+    severity: severity,
+  },
+  annotations: {
+    summary: summary,
+  },
+};
+
 local makeUsageQuotasFailOpenAlert = function(
   summary,
   severity,
@@ -581,6 +603,15 @@ local scratchDiskVACConfigMapping = {
               continue: false,
             },
             {
+              receiver: 'earthscope-pager',
+              matchers: [
+                'cluster =~ .*earthscope.*',
+                'alertname =~ .*',
+              ],
+              // if this one matches, don't check sub-sequent routes
+              continue: false,
+            },
+            {
               receiver: 'known-storage-outage-pager',
               matchers: [
                 'cluster =~ .*',
@@ -770,6 +801,10 @@ local scratchDiskVACConfigMapping = {
               ),
               makeNewUsersAlert(
                 'Significant increase in JupyterHub Total Users count',
+                'action needed this week'
+              ),
+              makeDaskUsageAlert(
+                'Significant increase in Dask worker node count',
                 'action needed this week'
               ),
             ],

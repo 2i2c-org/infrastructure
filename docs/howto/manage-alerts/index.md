@@ -101,8 +101,9 @@ It's often difficult to discern between normal use, such as a workshop event, or
 
 #### Alerts
 
-- Node scaleups: When the node count is more than twice the rolling daily average, together with CPU usage > 80%, then this could indicate normal use, such as a workshop event, or abuse such as cryptojacking, which requires immediate attention.
-- New users: When the `jupyterhub_total_user` counts exceeds more than 5 users per hour sustained over 3 hours, then this could indicate normal use, such as a workshop event, or abuse such as cryptojacking, which requires immediate attention.
+- Node scaleups: When the node count is more than twice the rolling daily average, together with CPU usage > 80%
+- New users: When the `jupyterhub_total_user` counts exceeds more than 5 users per hour sustained over 3 hours
+- Dask worker nodes: When there are more than 10 Dask worker nodes for over 30 minutes
 
 #### Actions
 
@@ -112,7 +113,7 @@ If there is no community event expected, then check for legitimate use and rule 
 
 - check the `support-cryptnono.*` pod logs for malicious activity
 - check which users are running the compute, and if their workflows are legitimate
-- ask the community representative if they are expecting large scale usage from users.
+- ask the community representative if they are expecting large scale usage from users
 
 ### What to do for alerts for application outages
 
