@@ -17,8 +17,8 @@ storageClass:
       tagSpecification_6: SubProject=support
 
 grafana:
-#  persistence:
-#    storageClassName: *storageClass
+  persistence:
+    storageClassName: *storageClass
 
   grafana.ini:
     server:
@@ -35,12 +35,12 @@ grafana:
       - grafana.cryointhecloud.2i2c.cloud
 
 prometheus:
-  alertManager:
-#    persistence:
-#      storageClass: *storageClass
+  alertmanager:
+    persistence:
+      storageClass: *storageClass
   server:
-#    persistentVolume:
-#      storageClass: *storageClass
+    persistentVolume:
+      storageClass: *storageClass
     ingress:
       enabled: true
       hosts:
