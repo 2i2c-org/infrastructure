@@ -1,0 +1,35 @@
+{{- with .Values.hubDBStorageClass.gke }}
+{{- if .enabled -}}
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: {{ .name }}
+provisioner: pd.csi.storage.gke.io
+reclaimPolicy: Retain
+volumeBindingMode: WaitForFirstConsumer
+allowVolumeExpansion: true
+{{ with .parameters }}
+parameters:
+  {{ . | toYaml | nindent 2}}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- with .Values.hubDBStorageClass.aws }}
+{{- if .enabled -}}
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: {{ .name }}
+provisioner: ebs.csi.aws.com
+reclaimPolicy: Retain
+volumeBindingMode: WaitForFirstConsumer
+allowVolumeExpansion: true
+{{ with .parameters }}
+parameters:
+  {{ . | toYaml | nindent 2}}
+---
+{{- end }}
+{{- end }}
+{{- end }}

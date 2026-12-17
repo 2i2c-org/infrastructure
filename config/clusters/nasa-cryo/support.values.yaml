@@ -4,7 +4,20 @@ cluster-autoscaler:
     clusterName: nasa-cryo
   awsRegion: us-west-2
 
+storageClass:
+  aws:
+    enabled: true
+    name: &storageClass gp3-rwo-retain-support
+    parameters:
+      tagSpecification_1: 2i2c.org/cluster-name=nasa-cryo
+      tagSpecification_2: JHCM:ClusterName=nasa-cryo
+      tagSpecification_3: 2i2c.org/hub-name=support
+      tagSpecification_4: JHCM:HubName=support
+
 grafana:
+  persistence:
+    storageClassName: *storageClass
+
   grafana.ini:
     server:
       root_url: https://grafana.cryointhecloud.2i2c.cloud/
@@ -20,7 +33,12 @@ grafana:
       - grafana.cryointhecloud.2i2c.cloud
 
 prometheus:
+  alertManager:
+    persistence:
+      storageClass: *storageClass
   server:
+    persistentVolume:
+      storageClass: *storageClass
     ingress:
       enabled: true
       hosts:

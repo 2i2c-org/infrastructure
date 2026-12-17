@@ -1,8 +1,19 @@
 basehub:
+  hubDBStorageClass:
+    aws:
+      name: &storageClass gp3-rwo-retain-staging
+      parameters:
+        tagSpecification_4: 2i2c:hub-name=staging
+        tagSpecification_5: JHCM:HubName=staging
+        tagSpecification_6: SubProject=staging
   nfs:
     pv:
       serverIP: 10.100.95.149
   jupyterhub:
+    hub:
+      db:
+        pvc:
+          storageClassName: *storageClass
     singleuser:
       extraEnv:
         SCRATCH_BUCKET: s3://nasa-cryo-scratch-staging/$(JUPYTERHUB_USER)

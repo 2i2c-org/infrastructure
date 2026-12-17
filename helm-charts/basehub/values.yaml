@@ -1,3 +1,9 @@
+hubDBStorageClass:
+  aws:
+    enabled: false
+  gke:
+    enabled: false
+
 binderhub-service:
   enabled: false
   ingress:
