@@ -13,7 +13,8 @@ resource "aws_ebs_volume" "nfs_home_dirs" {
     NFSBackup = var.enable_nfs_backup ? "true" : "false" # Tag to identify volumes to backup by Data Lifecycle Manager (DLM)
     },
     { for tag in local.volume_purpose_tags : tag => "home-nfs" },
-    { for tag in local.hub_name_tags : tag => each.key }
+    { for tag in local.hub_name_tags : tag => each.key },
+    { for tag in local.cluster_name_tags : tag => var.cluster_name }
   )
 
   lifecycle {
