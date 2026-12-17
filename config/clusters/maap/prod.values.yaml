@@ -78,7 +78,7 @@ jupyterhub:
                 default_url: /desktop
                   # Built from https://github.com/2i2c-org/nasa-qgis-image
                 image: quay.io/2i2c/nasa-qgis-image:2725f26348ba
-        scratch_disk:
+        scratch_disk: &scratch_disk
           display_name: Scratch Disk on /tmp
           allowed_groups:
           - CPU:XL
@@ -213,6 +213,7 @@ jupyterhub:
       allowed_groups:
       - GPU:T4
       profile_options:
+        scratch_disk: *scratch_disk
         image:
           display_name: Environment
           dynamic_image_building:

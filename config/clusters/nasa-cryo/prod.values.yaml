@@ -63,6 +63,10 @@ basehub:
                     name: glm-5
                   minimax-m2:
                     name: minimax-m2
+    hub:
+      db:
+        pvc:
+          storageClassName: *storageClass
   jupyterhub-home-nfs:
     eks:
       volumeId: vol-00b9cf4a258bce8ef
