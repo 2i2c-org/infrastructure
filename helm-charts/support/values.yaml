@@ -538,7 +538,7 @@ disableCoredumps:
     image: registry.k8s.io/pause:3.10.1
 
 # Setup a separate storageClass specifically for prometheus data
-prometheusStorageClass:
+storageClass:
   gke:
     # Defaults to false, until all GKE clusters have been manually
     # migrated. Could default to true after that.
@@ -549,6 +549,16 @@ prometheusStorageClass:
     name: balanced-rwo-retain
     parameters:
       type: pd-balanced
+  aws:
+    # Defaults to false, until all GKE clusters have been manually
+    # migrated. Could default to true after that.
+    enabled: false
+    # pd-balanced is SSD backed, much faster than spinning standard disks and
+    # cheaper than pd-ssd. We add the -retain to indicate the retainPolicy
+    # of Retain, rather than the default of Delete
+    name: gp3-rwo-retain
+    parameters:
+      type: gp3
 
 calico:
   enabled: false

@@ -4,6 +4,19 @@ cluster_nodes_location = "us-west-2a"
 
 enable_jupyterhub_cost_monitoring = true
 
+# Don't register cost tags (handled by CloudBank)
+enable_jupyterhub_cost_tags = false
+default_budget_alert = {
+  "enabled" : false
+}
+
+# Specify our external cost tags
+external_cost_tags = {
+  cluster_name : "Project",
+  hub_name : "SubProject",
+  purpose : "Group",
+}
+
 ebs_volumes = {
   "staging" = {
     size = 1

@@ -1,6 +1,6 @@
 name: nasa-cryo
 provider: aws
-provider_url: https://2i2c.awsapps.com/start#/
+provider_url: https://federation-proxy.cloudbank.org/aws?account=574251165169
 metadata:
   2i2c:
     hubspot_deal_id: 86933236461
