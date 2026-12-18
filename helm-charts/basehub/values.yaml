@@ -391,8 +391,6 @@ jupyterhub:
     s3files:
       enabled: false
       mounts: {}
-    usageQuotas:
-      enabled: false
     singleuser:
       extraPVCs: []
     singleuserAdmin:
@@ -1122,12 +1120,6 @@ jupyterhub:
       #
       health-check:
         display: false
-      usage-quota:
-        # We unconditionally provide a no-op entry so that roles and scopes are also provided unconditionally
-        display: false
-        command:
-        - sleep
-        - infinity
       dask-gateway:
         # We provide an entry here for dask-gateway unconditionally, so the
         # jupyterhub chart will autogenerate a secret with appropriate keys.
@@ -1793,24 +1785,6 @@ jupyterhub:
               'mountPath': f'/home/rstudio/s3/{config["bucketName"]}',
               'readOnly': True
             }
-      12-conditional-usage-quotas: |
-        import os
-        from z2jh import get_config
-
-        usage_quotas_enabled = get_config('custom.usageQuotas.enabled')
-        if usage_quotas_enabled:
-          from jupyterhub_usage_quotas import setup_usage_quotas, get_template_path
-          setup_usage_quotas(c)
-          c.JupyterHub.template_paths.insert(0, get_template_path())
-          # Replace existing no-op usage quota viewer with JH service config
-          services = []
-          for service in c.JupyterHub.services:
-            if service.get("name") == "usage-quota":
-              service["command"] = []
-              service["url"] = "http://usage-viewer:9000" # see helm chart value
-              service["display"] = True
-              service["oauth_no_confirm"] = True
-          services.append(service)
       # Initially copied from https://github.com/dask/helm-chart/blob/main/daskhub/values.yaml
       daskhub-01-add-dask-gateway-values: |
         # 1. Sets `DASK_GATEWAY__PROXY_ADDRESS` in the singleuser environment.
@@ -1887,8 +1861,8 @@ jupyterhub-home-nfs:
 jupyterhub-groups-exporter:
   enabled: true
 
+# Usage quotas *viewer*
 jupyterhub-usage-quotas:
-  enabled: false
   resources:
     requests:
       memory: 200Mi

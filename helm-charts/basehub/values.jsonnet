@@ -1,12 +1,18 @@
-local hub_name = std.extVar('VARS_2I2C_HUB_NAME');
-local cluster_name = std.extVar('VARS_2I2C_CLUSTER_NAME');
-local provider = std.extVar('VARS_2I2C_PROVIDER');
-local hub_domain = std.extVar('VARS_2I2C_HUB_DOMAIN');
-local account_id = std.extVar('VARS_2I2C_ACCOUNT_ID');
+local templateArg(name) = std.extVar(std.format('VARS_2I2C_%s', std.asciiUpper(name)));
+
+local hub_name = templateArg('hub_name');
+local cluster_name = templateArg('cluster_name');
+local provider = templateArg('provider');
+local hub_domain = templateArg('hub_domain');
+local account_id = templateArg('account_id');
+local features = templateArg('features');
 
 // Assume we are a staging hub if the word 'staging' is in the
 // name of the hub.
 local is_staging = std.member(hub_name, 'staging');
+local is_binder = std.member(hub_name, 'binder');
+
+local enable_usage_quotas = features.usage_quotas;
 
 local emitDaskHubCompatibleConfig(basehubConfig) =
   // Handle legacy 'daskhub' type hubs
@@ -99,6 +105,7 @@ local jupyterhubUsageQuotasHubConfig = {
 };
 
 local jupyterhubUsageQuotasViewerConfig = {
+  enabled: enable_usage_quotas,
   config: {
     UsageViewer: {
       public_hub_url: 'https://%s' % hub_domain,
@@ -185,6 +192,17 @@ local jupyterhubConfig =
           // dynamically configure redirect_uri for binderhub service, so we don't have to do that in each hub
           oauth_redirect_uri: 'https://%s/services/binder/oauth_callback' % [hub_domain],
         },
+        'usage-quota': if enable_usage_quotas then {
+          display: true,
+          url: 'http://usage-viewer:9000',
+          oauth_no_confirm: true,
+        } else {
+          display: false,
+          command: [
+            'sleep',
+            'infinity',
+          ],
+        },
       },
       config: {
         OAuthenticator: {
@@ -193,6 +211,13 @@ local jupyterhubConfig =
           oauth_callback_url: 'https://%s/hub/oauth_callback' % [hub_domain],
         },
       } + jupyterhubUsageQuotasHubConfig.config,
+      extraConfig: if enable_usage_quotas then {
+        '12-usage-quotas': |||
+          from z2jh import get_config
+          from jupyterhub_usage_quotas import setup_usage_quotas
+          setup_usage_quotas(c)
+        |||,
+      } else {},
     },
   } +
   if provider == 'aws' then {

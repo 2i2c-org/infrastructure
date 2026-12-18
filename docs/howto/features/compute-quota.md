@@ -9,20 +9,15 @@ For details on general configuration, see [JupyterHub Usage Quotas -- Multi-clus
 ```
 
 ## How to enable
-
-The entry `12-conditional-usage-quotas` under the `jupyterhub.hub.extraConfig` key in the `basehub/values.yaml` file conditionally enables the JupyterHub service running the usage dashboard. This service is opt-in by adding
-
-```yaml
-basehub:
-  jupyterhub:
-    custom:
-      usageQuotas:
-        enabled: true
+The manager and viewer service is enabled by default. They may be disabled by setting the `usage_quotas` feature to false:
+```{code} yaml
+hubs:
+  - name: binder
+    ...
+    features:
+      usage_quotas: false
 ```
-
-to a hub's `values.yaml` file. The service is currently opt out for all Cloudbank hub's due to issues with CI/CD deployment for this cluster, however this deployment strategy will be updated when [this issue](https://github.com/2i2c-org/jupyterhub-usage-quotas/issues/90) is fixed.
-
-The quota manager itself is a library is unconditionally installed in all hub images through the `helm-charts/images/hub/requirements.txt` file.
+The quota manager itself is a library that is unconditionally installed in all hub images through the `helm-charts/images/hub/requirements.txt` file.
 
 ## Add a compute quota policy
 

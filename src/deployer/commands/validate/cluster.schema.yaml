@@ -327,3 +327,19 @@ properties:
             convention '{{ hub name }}.values.yaml'.
         chart_override:
           type: string
+          description: |
+            A custom Chart.yaml to use instead of the base chart.
+        features:
+          type: object
+          properties:
+            # Opt-out
+            usage_quotas:
+              type: boolean
+          # Require future flags of the form foo_bar
+          propertyNames:
+            pattern: ^[a-z_]+$
+          additionalProperties: false
+          description: |
+            A mapping of feature-name to enabled status.
+            Some features are opt-in, some are opt-out
+

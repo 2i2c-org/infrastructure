@@ -25,3 +25,5 @@ hubs:
   helm_chart_values_files:
   - binder.values.yaml
   - enc-binder.secret.values.yaml
+  features:
+    usage_quotas: false

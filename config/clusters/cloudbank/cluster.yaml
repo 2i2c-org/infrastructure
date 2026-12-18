@@ -26,6 +26,8 @@ hubs:
   - staging.values.yaml
   - enc-staging.secret.values.yaml
   chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: authoring
   display_name: Authoring Hub
   domain: authoring.cloudbank.2i2c.cloud
@@ -36,6 +38,8 @@ hubs:
   - authoring.values.yaml
   - enc-authoring.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: bcc
   display_name: Berkeley City College
   domain: bcc.cloudbank.2i2c.cloud
@@ -46,6 +50,8 @@ hubs:
   - bcc.values.yaml
   - enc-bcc.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: boise
   display_name: Boise State University
   domain: boise.cloudbank.2i2c.cloud
@@ -56,6 +62,8 @@ hubs:
   - boise.values.yaml
   - enc-boise.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: bmcc
   display_name: Borough of Manhattan Community College, CUNY
   domain: bmcc.cloudbank.2i2c.cloud
@@ -66,6 +74,8 @@ hubs:
   - bmcc.values.yaml
   - enc-bmcc.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: berea
   display_name: Berea College
   domain: berea.cloudbank.2i2c.cloud
@@ -76,6 +86,8 @@ hubs:
   - berea.values.yaml
   - enc-berea.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: chaffey
   display_name: Chaffey College
   domain: chaffey.cloudbank.2i2c.cloud
@@ -86,6 +98,8 @@ hubs:
   - chaffey.values.yaml
   - enc-chaffey.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: carrollu
   display_name: Carroll University
   domain: carrollu.cloudbank.2i2c.cloud
@@ -96,6 +110,8 @@ hubs:
   - carrollu.values.yaml
   - enc-carrollu.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: calpolyslo
   display_name: California Polytechnic State University, San Luis Obispo
   domain: calpolyslo.cloudbank.2i2c.cloud
@@ -106,6 +122,8 @@ hubs:
   - common-gpu.values.yaml
   - calpolyslo.values.yaml
   - enc-calpolyslo.secret.values.yaml
+  features:
+    usage_quotas: false
 - name: cau
   display_name: Clark Atlanta University
   domain: cau.cloudbank.2i2c.cloud
@@ -116,6 +134,8 @@ hubs:
   - cau.values.yaml
   - enc-cau.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: ccc
   display_name: Contra Costa College
   domain: ccc.cloudbank.2i2c.cloud
@@ -125,6 +145,8 @@ hubs:
   - enc-common.secret.values.yaml
   - ccc.values.yaml
   - enc-ccc.secret.values.yaml
+  features:
+    usage_quotas: false
 - name: ccsf
   display_name: City College SF
   domain: ccsf.cloudbank.2i2c.cloud
@@ -135,6 +157,8 @@ hubs:
   - ccsf.values.yaml
   - enc-ccsf.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: chabot
   display_name: Chabot College
   domain: chabot.cloudbank.2i2c.cloud
@@ -145,6 +169,8 @@ hubs:
   - chabot.values.yaml
   - enc-chabot.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: chaminade
   display_name: Chaminade University of Honolulu
   domain: chaminade.cloudbank.2i2c.cloud
@@ -154,6 +180,8 @@ hubs:
   - enc-common.secret.values.yaml
   - chaminade.values.yaml
   - enc-chaminade.secret.values.yaml
+  features:
+    usage_quotas: false
 - name: chicagostate
   display_name: Chicago State University
   domain: chicagostate.cloudbank.2i2c.cloud
@@ -164,6 +192,8 @@ hubs:
   - chicagostate.values.yaml
   - enc-chicagostate.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: clarku
   display_name: Clark University
   domain: clarku.cloudbank.2i2c.cloud
@@ -175,6 +205,8 @@ hubs:
   - clarku.values.yaml
   - enc-clarku.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: cloud-county
   display_name: Cloud County Community College
   domain: cloud-county.cloudbank.2i2c.cloud
@@ -185,6 +217,8 @@ hubs:
   - cloud-county.values.yaml
   - enc-cloud-county.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: cmu
   display_name: Carnegie Mellon University
   domain: cmu.cloudbank.2i2c.cloud
@@ -196,6 +230,8 @@ hubs:
   - cmu.values.yaml
   - enc-cmu.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: colostate
   display_name: Colorado State University
   domain: colostate.cloudbank.2i2c.cloud
@@ -205,6 +241,8 @@ hubs:
   - enc-common.secret.values.yaml
   - colostate.values.yaml
   - enc-colostate.secret.values.yaml
+  features:
+    usage_quotas: false
 - name: cra
   display_name: Computing Research Association
   domain: cra.cloudbank.2i2c.cloud
@@ -215,6 +253,8 @@ hubs:
   - cra.values.yaml
   - enc-cra.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: csm
   display_name: College of San Mateo
   domain: csm.cloudbank.2i2c.cloud
@@ -225,6 +265,8 @@ hubs:
   - csm.values.yaml
   - enc-csm.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: csusm
   display_name: California State University, San Marcos
   domain: csusm.cloudbank.2i2c.cloud
@@ -236,6 +278,8 @@ hubs:
   - csusm.values.yaml
   - enc-csusm.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: demo
   display_name: Cloudbank demo
   domain: demo.cloudbank.2i2c.cloud
@@ -251,6 +295,8 @@ hubs:
   - enc-demo.secret.values.yaml
   - enc-demo-git.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: elac
   display_name: East Los Angeles College
   domain: elac.cloudbank.2i2c.cloud
@@ -261,6 +307,8 @@ hubs:
   - elac.values.yaml
   - enc-elac.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: elcamino
   display_name: El Camino College
   domain: elcamino.cloudbank.2i2c.cloud
@@ -272,6 +320,8 @@ hubs:
   - elcamino.values.yaml
   - enc-elcamino.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: emich
   display_name: Eastern Michigan University
   domain: emich.cloudbank.2i2c.cloud
@@ -283,6 +333,8 @@ hubs:
   - emich.values.yaml
   - enc-emich.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: epcc
   display_name: El Paso Community College
   domain: epcc.cloudbank.2i2c.cloud
@@ -294,6 +346,8 @@ hubs:
   - epcc.values.yaml
   - enc-epcc.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: evc
   display_name: Evergreen Valley College
   domain: evc.cloudbank.2i2c.cloud
@@ -304,6 +358,8 @@ hubs:
   - evc.values.yaml
   - enc-evc.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: etsu
   display_name: East Tennessee State University
   domain: etsu.cloudbank.2i2c.cloud
@@ -314,6 +370,8 @@ hubs:
   - etsu.values.yaml
   - enc-etsu.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: fgcu
   display_name: Florida Gulf Coast University
   domain: fgcu.cloudbank.2i2c.cloud
@@ -325,6 +383,8 @@ hubs:
   - fgcu.values.yaml
   - enc-fgcu.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: fresno
   display_name: Fresno City College
   domain: fresno.cloudbank.2i2c.cloud
@@ -335,6 +395,8 @@ hubs:
   - fresno.values.yaml
   - enc-fresno.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: foothill
   display_name: Foothill College
   domain: foothill.cloudbank.2i2c.cloud
@@ -345,6 +407,8 @@ hubs:
   - foothill.values.yaml
   - enc-foothill.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: fullertoncc
   display_name: Fullerton College
   domain: fullertoncc.cloudbank.2i2c.cloud
@@ -355,6 +419,8 @@ hubs:
   - fullertoncc.values.yaml
   - enc-fullertoncc.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: georgetown
   display_name: Georgetown University
   domain: georgetown.cloudbank.2i2c.cloud
@@ -365,6 +431,8 @@ hubs:
   - georgetown.values.yaml
   - enc-georgetown.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: glendale
   display_name: Glendale Community College
   domain: glendale.cloudbank.2i2c.cloud
@@ -375,6 +443,8 @@ hubs:
   - glendale.values.yaml
   - enc-glendale.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: golden
   display_name: Golden West College
   domain: golden.cloudbank.2i2c.cloud
@@ -385,6 +455,8 @@ hubs:
   - golden.values.yaml
   - enc-golden.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: greenriver
   display_name: Green River College
   domain: greenriver.cloudbank.2i2c.cloud
@@ -397,6 +469,8 @@ hubs:
   - enc-greenriver.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: gwu
   display_name: George Washington University
   domain: gwu.cloudbank.2i2c.cloud
@@ -407,6 +481,8 @@ hubs:
   - gwu.values.yaml
   - enc-gwu.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: gpu-demo
   display_name: CloudBank Classroom - GPU Demo
   domain: gpu-demo.cloudbank.2i2c.cloud
@@ -418,6 +494,8 @@ hubs:
   - gpu-demo.values.yaml
   - enc-gpu-demo.secret.values.yaml
   chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: high
   display_name: High School Experimental Hub
   domain: high.cloudbank.2i2c.cloud
@@ -428,6 +506,8 @@ hubs:
   - high.values.yaml
   - enc-high.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: hmc
   display_name: Harvey Mudd College
   domain: hmc.cloudbank.2i2c.cloud
@@ -438,6 +518,8 @@ hubs:
   - hmc.values.yaml
   - enc-hmc.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: howard
   display_name: Howard University
   domain: howard.cloudbank.2i2c.cloud
@@ -448,6 +530,8 @@ hubs:
   - howard.values.yaml
   - enc-howard.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: humboldt
   display_name: Cal Poly Humboldt
   domain: humboldt.cloudbank.2i2c.cloud
@@ -458,6 +542,8 @@ hubs:
   - humboldt.values.yaml
   - enc-humboldt.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: iecc
   display_name: Illinois Eastern Community Colleges
   domain: iecc.cloudbank.2i2c.cloud
@@ -468,6 +554,8 @@ hubs:
   - iecc.values.yaml
   - enc-iecc.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: iit
   display_name: Illinois Tech
   domain: iit.cloudbank.2i2c.cloud
@@ -478,6 +566,8 @@ hubs:
   - iit.values.yaml
   - enc-iit.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: iub
   display_name: Indiana University Bloomington
   domain: iub.cloudbank.2i2c.cloud
@@ -487,6 +577,8 @@ hubs:
   - enc-common.secret.values.yaml
   - iub.values.yaml
   - enc-iub.secret.values.yaml
+  features:
+    usage_quotas: false
 - name: ivytech
   display_name: Ivy Tech Community College of Indiana
   domain: ivytech.cloudbank.2i2c.cloud
@@ -497,6 +589,8 @@ hubs:
   - ivytech.values.yaml
   - enc-ivytech.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: kean
   display_name: Kean University
   domain: kean.cloudbank.2i2c.cloud
@@ -507,6 +601,8 @@ hubs:
   - kean.values.yaml
   - enc-kean.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: lacc
   display_name: Los Angeles City College
   domain: lacc.cloudbank.2i2c.cloud
@@ -517,6 +613,8 @@ hubs:
   - lacc.values.yaml
   - enc-lacc.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: laney
   display_name: Laney College
   domain: laney.cloudbank.2i2c.cloud
@@ -527,6 +625,8 @@ hubs:
   - laney.values.yaml
   - enc-laney.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: laspositas
   display_name: Las Positas College
   domain: laspositas.cloudbank.2i2c.cloud
@@ -537,6 +637,8 @@ hubs:
   - common-gpu.values.yaml
   - laspositas.values.yaml
   - enc-laspositas.secret.values.yaml
+  features:
+    usage_quotas: false
 - name: lavc
   display_name: Los Angeles Valley College
   domain: lavc.cloudbank.2i2c.cloud
@@ -547,6 +649,8 @@ hubs:
   - lavc.values.yaml
   - enc-lavc.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: lbcc
   display_name: Long Beach City College
   domain: lbcc.cloudbank.2i2c.cloud
@@ -557,6 +661,8 @@ hubs:
   - lbcc.values.yaml
   - enc-lbcc.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: maine
   display_name: University of Maine
   domain: maine.cloudbank.2i2c.cloud
@@ -567,6 +673,8 @@ hubs:
   - maine.values.yaml
   - enc-maine.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: marian
   display_name: Marian University
   domain: marian.cloudbank.2i2c.cloud
@@ -577,6 +685,8 @@ hubs:
   - marian.values.yaml
   - enc-marian.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: mendocino
   display_name: Mendocino College
   domain: mendocino.cloudbank.2i2c.cloud
@@ -587,6 +697,8 @@ hubs:
   - mendocino.values.yaml
   - enc-mendocino.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: miamioh
   display_name: Miami University
   domain: miamioh.cloudbank.2i2c.cloud
@@ -598,6 +710,8 @@ hubs:
   - miamioh.values.yaml
   - enc-miamioh.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: mmc
   display_name: Meharry Medical College
   domain: mmc.cloudbank.2i2c.cloud
@@ -608,6 +722,8 @@ hubs:
   - mmc.values.yaml
   - enc-mmc.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: miracosta
   display_name: MiraCosta College
   domain: miracosta.cloudbank.2i2c.cloud
@@ -618,6 +734,8 @@ hubs:
   - miracosta.values.yaml
   - enc-miracosta.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: mission
   display_name: Mission College Santa Clara
   domain: mission.cloudbank.2i2c.cloud
@@ -628,6 +746,8 @@ hubs:
   - mission.values.yaml
   - enc-mission.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: monmouth
   display_name: Monmouth University
   domain: monmouth.cloudbank.2i2c.cloud
@@ -639,6 +759,8 @@ hubs:
   - monmouth.values.yaml
   - enc-monmouth.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: moreno
   display_name: Moreno Valley College
   domain: moreno.cloudbank.2i2c.cloud
@@ -649,6 +771,8 @@ hubs:
   - moreno.values.yaml
   - enc-moreno.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: mtu
   display_name: Michigan Technological University
   domain: mtu.cloudbank.2i2c.cloud
@@ -658,6 +782,8 @@ hubs:
   - enc-common.secret.values.yaml
   - mtu.values.yaml
   - enc-mtu.secret.values.yaml
+  features:
+    usage_quotas: false
 - name: ncsu
   display_name: North Carolina State University
   domain: ncsu.cloudbank.2i2c.cloud
@@ -667,6 +793,8 @@ hubs:
   - enc-common.secret.values.yaml
   - ncsu.values.yaml
   - enc-ncsu.secret.values.yaml
+  features:
+    usage_quotas: false
 - name: nicc
   display_name: Northeast Iowa Community College
   domain: nicc.cloudbank.2i2c.cloud
@@ -677,6 +805,8 @@ hubs:
   - nicc.values.yaml
   - enc-nicc.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: nmsu
   display_name: New Mexico State University
   domain: nmsu.cloudbank.2i2c.cloud
@@ -686,6 +816,8 @@ hubs:
   - enc-common.secret.values.yaml
   - nmsu.values.yaml
   - enc-nmsu.secret.values.yaml
+  features:
+    usage_quotas: false
 - name: norco
   display_name: Norco College
   domain: norco.cloudbank.2i2c.cloud
@@ -696,6 +828,8 @@ hubs:
   - norco.values.yaml
   - enc-norco.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: nova
   display_name: Nova Southeastern University
   domain: nova.cloudbank.2i2c.cloud
@@ -707,6 +841,8 @@ hubs:
   - nova.values.yaml
   - enc-nova.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: ocu
   display_name: Oakland City University
   domain: ocu.cloudbank.2i2c.cloud
@@ -717,6 +853,8 @@ hubs:
   - ocu.values.yaml
   - enc-ocu.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: oit
   display_name: Oregon Institute of Technology
   domain: oit.cloudbank.2i2c.cloud
@@ -728,6 +866,8 @@ hubs:
   - oit.values.yaml
   - enc-oit.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: orangecoast
   display_name: Orange Coast College
   domain: orangecoast.cloudbank.2i2c.cloud
@@ -738,6 +878,8 @@ hubs:
   - orangecoast.values.yaml
   - enc-orangecoast.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: ornl
   display_name: Oak Ridge National Laboratory
   domain: ornl.cloudbank.2i2c.cloud
@@ -748,6 +890,8 @@ hubs:
   - ornl.values.yaml
   - enc-ornl.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: palomar
   display_name: Palomar Community College
   domain: palomar.cloudbank.2i2c.cloud
@@ -758,6 +902,8 @@ hubs:
   - palomar.values.yaml
   - enc-palomar.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: pasadena
   display_name: Pasadena City College
   domain: pasadena.cloudbank.2i2c.cloud
@@ -768,6 +914,8 @@ hubs:
   - pasadena.values.yaml
   - enc-pasadena.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: psu
   display_name: Pennsylvania State University
   domain: psu.cloudbank.2i2c.cloud
@@ -778,6 +926,8 @@ hubs:
   - psu.values.yaml
   - enc-psu.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: redwoods
   display_name: College of the Redwoods
   domain: redwoods.cloudbank.2i2c.cloud
@@ -788,6 +938,8 @@ hubs:
   - redwoods.values.yaml
   - enc-redwoods.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: reedley
   display_name: Reedley College
   domain: reedley.cloudbank.2i2c.cloud
@@ -798,6 +950,8 @@ hubs:
   - reedley.values.yaml
   - enc-reedley.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: ric
   display_name: Rhode Island College
   domain: ric.cloudbank.2i2c.cloud
@@ -809,6 +963,8 @@ hubs:
   - ric.values.yaml
   - enc-ric.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: riohondo
   display_name: Rio Hondo Community College
   domain: riohondo.cloudbank.2i2c.cloud
@@ -819,6 +975,8 @@ hubs:
   - riohondo.values.yaml
   - enc-riohondo.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: saddleback
   display_name: Saddleback College
   domain: saddleback.cloudbank.2i2c.cloud
@@ -829,6 +987,8 @@ hubs:
   - saddleback.values.yaml
   - enc-saddleback.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: santiago
   display_name: Santiago Canyon College
   domain: santiago.cloudbank.2i2c.cloud
@@ -839,6 +999,8 @@ hubs:
   - santiago.values.yaml
   - enc-santiago.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: sbcc
   display_name: Santa Barbara City College
   domain: sbcc.cloudbank.2i2c.cloud
@@ -849,6 +1011,8 @@ hubs:
   - sbcc.values.yaml
   - enc-sbcc.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: shasta
   display_name: Shasta College
   domain: shasta.cloudbank.2i2c.cloud
@@ -859,6 +1023,8 @@ hubs:
   - shasta.values.yaml
   - enc-shasta.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: sierra
   display_name: Sierra College
   domain: sierra.cloudbank.2i2c.cloud
@@ -869,6 +1035,8 @@ hubs:
   - sierra.values.yaml
   - enc-sierra.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: skyline
   display_name: Skyline College
   domain: skyline.cloudbank.2i2c.cloud
@@ -879,6 +1047,8 @@ hubs:
   - skyline.values.yaml
   - enc-skyline.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: smc
   display_name: Santa Monica College
   domain: smc.cloudbank.2i2c.cloud
@@ -889,6 +1059,8 @@ hubs:
   - smc.values.yaml
   - enc-smc.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: sou
   display_name: Southern Oregon University
   domain: sou.cloudbank.2i2c.cloud
@@ -900,6 +1072,8 @@ hubs:
   - sou.values.yaml
   - enc-sou.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: spelman
   display_name: Spelman College
   domain: spelman.cloudbank.2i2c.cloud
@@ -910,6 +1084,8 @@ hubs:
   - spelman.values.yaml
   - enc-spelman.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: srjc
   display_name: Santa Rosa Junior College
   domain: srjc.cloudbank.2i2c.cloud
@@ -920,6 +1096,8 @@ hubs:
   - srjc.values.yaml
   - enc-srjc.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: tiffin
   display_name: Tiffin University
   domain: tiffin.cloudbank.2i2c.cloud
@@ -930,6 +1108,8 @@ hubs:
   - tiffin.values.yaml
   - enc-tiffin.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: tntech
   display_name: Tennessee Technological University
   domain: tntech.cloudbank.2i2c.cloud
@@ -941,6 +1121,8 @@ hubs:
   - tntech.values.yaml
   - enc-tntech.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: toledo
   display_name: University of Toledo
   domain: toledo.cloudbank.2i2c.cloud
@@ -951,6 +1133,8 @@ hubs:
   - toledo.values.yaml
   - enc-toledo.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: uams
   display_name: University of Arkansas for Medical Sciences
   domain: uams.cloudbank.2i2c.cloud
@@ -962,6 +1146,8 @@ hubs:
   - uams.values.yaml
   - enc-uams.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: umd
   display_name: University of Maryland
   domain: umd.cloudbank.2i2c.cloud
@@ -972,6 +1158,8 @@ hubs:
   - umd.values.yaml
   - enc-umd.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: unc-chapel-hill
   display_name: University of North Carolina at Chapel Hill
   domain: unc-chapel-hill.cloudbank.2i2c.cloud
@@ -982,6 +1170,8 @@ hubs:
   - unc-chapel-hill.values.yaml
   - enc-unc-chapel-hill.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: uncw
   display_name: University of North Carolina, Wilmington
   domain: uncw.cloudbank.2i2c.cloud
@@ -992,6 +1182,8 @@ hubs:
   - uncw.values.yaml
   - enc-uncw.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: und
   display_name: University of North Dakota
   domain: und.cloudbank.2i2c.cloud
@@ -1002,6 +1194,8 @@ hubs:
   - und.values.yaml
   - enc-und.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: uta
   display_name: University of Texas at Arlington
   domain: uta.cloudbank.2i2c.cloud
@@ -1012,6 +1206,8 @@ hubs:
   - uta.values.yaml
   - enc-uta.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: utpb
   display_name: University of Texas, Permian Basin
   domain: utpb.cloudbank.2i2c.cloud
@@ -1022,6 +1218,8 @@ hubs:
   - utpb.values.yaml
   - enc-utpb.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: uwyo
   display_name: University of Wyoming
   domain: uwyo.cloudbank.2i2c.cloud
@@ -1032,6 +1230,8 @@ hubs:
   - uwyo.values.yaml
   - enc-uwyo.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: virginia
   display_name: University of Virginia
   domain: virginia.cloudbank.2i2c.cloud
@@ -1042,6 +1242,8 @@ hubs:
   - virginia.values.yaml
   - enc-virginia.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: wcu
   display_name: Western Carolina University
   domain: wcu.cloudbank.2i2c.cloud
@@ -1053,6 +1255,8 @@ hubs:
   - wcu.values.yaml
   - enc-wcu.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: weber
   display_name: Weber State University
   domain: weber.cloudbank.2i2c.cloud
@@ -1064,6 +1268,8 @@ hubs:
   - weber.values.yaml
   - enc-weber.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: whitman
   display_name: Whitman College
   domain: whitman.cloudbank.2i2c.cloud
@@ -1074,6 +1280,8 @@ hubs:
   - whitman.values.yaml
   - enc-whitman.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: wlac
   display_name: West Los Angeles College
   domain: wlac.cloudbank.2i2c.cloud
@@ -1084,6 +1292,8 @@ hubs:
   - wlac.values.yaml
   - enc-wlac.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
 - name: york
   display_name: York College, CUNY
   domain: york.cloudbank.2i2c.cloud
@@ -1095,3 +1305,5 @@ hubs:
   - york.values.yaml
   - enc-york.secret.values.yaml
   #chart_override: helm-charts/basehub/Chart-jupyterhub-6-dev.yaml
+  features:
+    usage_quotas: false
