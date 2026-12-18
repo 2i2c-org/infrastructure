@@ -19,6 +19,15 @@ resource "aws_cloudwatch_log_group" "fluent_bit" {
   }
 }
 
+resource "aws_cloudwatch_log_stream" "stream" {
+  for_each = {
+    for name, cfg in var.exporter : name => cfg
+    if cfg.enabled
+  }
+  name           = each.key
+  log_group_name = aws_cloudwatch_log_group.fluent_bit[each.key].name
+}
+
 resource "aws_iam_role" "exporter_fluent_bit_cloudwatch" {
   for_each = {
     for name, cfg in var.exporter : name => cfg
@@ -63,10 +72,10 @@ resource "aws_iam_role_policy" "exporter_fluent_bit_cloudwatch" {
       {
         Effect = "Allow",
         Action = each.key == "events" ? [
-          "logs:CreateLogGroup",
           "logs:CreateLogStream",
           "logs:PutLogEvents",
           "logs:PutRetentionPolicy",
+          "logs:DescribeLogStreams"
           ] : [
           "cloudwatch:PutMetricData",
           "ec2:DescribeVolumes",
@@ -80,8 +89,8 @@ resource "aws_iam_role_policy" "exporter_fluent_bit_cloudwatch" {
         ],
 
         Resource = [
-          "arn:${data.aws_partition.current.partition}:logs:${var.region}:${data.aws_caller_identity.current.account_id}:log-group/${aws_cloudwatch_log_group.fluent_bit[each.key].name}",
-          "arn:${data.aws_partition.current.partition}:logs:${var.region}:${data.aws_caller_identity.current.account_id}:log-group/${aws_cloudwatch_log_group.fluent_bit[each.key].name}:*",
+          "arn:${data.aws_partition.current.partition}:logs:${var.region}:${data.aws_caller_identity.current.account_id}:log-group:${aws_cloudwatch_log_group.fluent_bit[each.key].name}",
+          "arn:${data.aws_partition.current.partition}:logs:${var.region}:${data.aws_caller_identity.current.account_id}:log-group:${aws_cloudwatch_log_group.fluent_bit[each.key].name}:*",
         ],
       },
     ]

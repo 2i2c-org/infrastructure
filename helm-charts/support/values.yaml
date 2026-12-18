@@ -508,10 +508,10 @@ fluent-bit-collector-logs:
   resources:
     requests:
       cpu: 5m
-      memory: 128Mi
+      memory: 512Mi
     limits:
       cpu: 100m
-      memory: 256Mi
+      memory: 1Gi
   storage:
     # -- If `true`, writeable host filesystem storage will be enabled.
     # Leave it off for now, though this will generate duplicates
