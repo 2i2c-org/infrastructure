@@ -216,7 +216,7 @@ ebs_volumes = {
 
   },
   "prod" = {
-    size = 3000 # 2.9TiB
+    size = 3500
     type = "gp3"
 
     iops       = 5000
