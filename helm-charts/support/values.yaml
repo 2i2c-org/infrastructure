@@ -395,6 +395,13 @@ cryptnono:
   metrics:
     enabled: true
 
+  # The chart adds scrape annotations only with its OpenTelemetry collector
+  # sidecar (metrics.collector.enabled), so point prometheus at execwhacker's
+  # own metrics port instead.
+  podAnnotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "12121"
+
   detectors:
     execwhacker:
       enabled: true
