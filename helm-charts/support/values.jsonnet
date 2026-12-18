@@ -297,6 +297,26 @@ local makeDaskUsageAlert = function(
   },
 };
 
+local makeCryptnonoKillAlert = function(
+  summary,
+  severity,
+                               ) {
+  alert: 'Significant activity - cryptnono killed a process in ' + cluster_name + ' cluster',
+  expr: |||
+    sum(
+      increase(cryptnono_execwhacker_processes_killed_total[30m])
+    ) by (node) > 0
+  |||,
+  'for': '0m',
+  labels: {
+    cluster: cluster_name,
+    severity: severity,
+  },
+  annotations: {
+    summary: summary,
+  },
+};
+
 local makeUsageQuotasFailOpenAlert = function(
   summary,
   severity,
@@ -806,6 +826,10 @@ local scratchDiskVACConfigMapping = {
               makeDaskUsageAlert(
                 'Significant increase in Dask worker node count',
                 'action needed this week'
+              ),
+              makeCryptnonoKillAlert(
+                'cryptnono killed a process on node {{ $labels.node }}',
+                'same day action needed'
               ),
             ],
           },
