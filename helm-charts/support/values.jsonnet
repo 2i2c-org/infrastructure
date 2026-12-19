@@ -534,12 +534,45 @@ local configCostMonitoring = {
   },
 };
 
-local configFluentBit = {
+local configFluentBitEvents = {
   serviceAccount: {
     annotations: if provider_name == 'aws' then {
-      // See terraform/aws/k8s-event-exporter.tf
       'eks.amazonaws.com/role-arn': 'arn:aws:iam::%s:role/k8s_event_exporter_cloudwatch' % account_id,
     } else {},
+  },
+  config: {
+    outputs: |||
+      [OUTPUT]
+          Name cloudwatch_logs
+          Match *
+          region %s
+          log_group_name /2i2c/%s/k8s-events
+          log_stream_name events
+          auto_create_group false
+          log_retention_days 7
+    ||| % [region, cluster_name],
+  },
+};
+
+local configFluentBitCollectorLogs = {
+  serviceAccount: {
+    annotations: if provider_name == 'aws' then {
+      'eks.amazonaws.com/role-arn': 'arn:aws:iam::%s:role/k8s_logs_exporter_cloudwatch' % account_id,
+    } else {},
+    name: 'fluent-bit-collector-logs',
+  },
+  config: {
+    pipeline: {
+      outputs: [{
+        name: 'cloudwatch_logs',
+        match: '*',
+        region: region,
+        log_group_name: '/2i2c/%s/fluent-bit/k8s-logs' % cluster_name,
+        log_stream_name: 'logs',
+        auto_create_group: false,
+        log_retention_days: 7,
+      }],
+    },
   },
 };
 
@@ -832,7 +865,8 @@ local scratchDiskVACConfigMapping = {
     },
   },
   'jupyterhub-cost-monitoring': if provider_name == 'aws' then configCostMonitoring else { enabled: false },
-  'fluent-bit': configFluentBit,
+  'fluent-bit': configFluentBitEvents,
+  'fluent-bit-collector-logs': configFluentBitCollectorLogs,
   scratchDiskVAC: std.get(scratchDiskVACConfigMapping, provider_name, {
     enabled: false,  // Default to turned off for unknown cloud providers
   }),

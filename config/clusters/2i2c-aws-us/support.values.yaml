@@ -39,3 +39,9 @@ calico:
 nvidiaDevicePlugin:
   aws:
     enabled: true
+
+fluent-bit:
+  enabled: true
+
+fluent-bit-collector-logs:
+  enabled: true
