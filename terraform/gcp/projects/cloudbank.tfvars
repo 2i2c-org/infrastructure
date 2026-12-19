@@ -31,6 +31,10 @@ persistent_disks = {
     size        = 25
     name_suffix = "boise"
   }
+  "brynmawr" = {
+    size        = 25
+    name_suffix = "brynmawr"
+  }
   "calpolyslo" = {
     size        = 25
     name_suffix = "calpolyslo"
