@@ -14,6 +14,7 @@ basehub:
           jupyterhubServiceName: dask-gateway
       extraConfig:
         # Name of config file overrides basehub
+        # Ref: https://2i2c.freshdesk.com/a/tickets/6460
         limit-workers: |
           c.KubeClusterConfig.cluster_max_workers = 4
 
