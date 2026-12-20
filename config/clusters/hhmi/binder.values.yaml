@@ -2,6 +2,7 @@ jupyterhub-home-nfs:
   enabled: false
 jupyterhub:
   ingress:
+    enabled: false
     hosts: [hub.binder.hhmi.2i2c.cloud]
     tls:
     - hosts: [hub.binder.hhmi.2i2c.cloud]
@@ -99,7 +100,7 @@ binderhub-service:
       # hhmi's smallest instance is a n2-highmem-2, not the default n2-highmem-4
       node.kubernetes.io/instance-type: n2-highmem-2
   ingress:
-    enabled: true
+    enabled: false
     hosts: [binder.hhmi.2i2c.cloud]
     tls:
     - hosts: [binder.hhmi.2i2c.cloud]

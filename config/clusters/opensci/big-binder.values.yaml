@@ -93,13 +93,15 @@ jupyterhub:
           # observed to be required for non-admin users.
         - access:services!service=binder
         - access:services!service=dask-gateway
+  ingress:
+    enabled: false
 
 binderhub-service:
   enabled: true
   networkPolicy:
     enabled: true
   ingress:
-    enabled: true
+    enabled: false
     hosts: [big.binder.opensci.2i2c.cloud]
     tls:
     - hosts: [big.binder.opensci.2i2c.cloud]
