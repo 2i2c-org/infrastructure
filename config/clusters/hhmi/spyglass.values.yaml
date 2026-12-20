@@ -129,3 +129,5 @@ jupyterhub:
         auto_login: false
       Authenticator:
         allow_all: true
+  ingress:
+    enabled: false
