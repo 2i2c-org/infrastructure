@@ -13,6 +13,7 @@ basehub:
         jupyterhub:
           jupyterhubServiceName: dask-gateway
       extraConfig:
+        # Name of config file overrides basehub
         limit-workers: |
           c.KubeClusterConfig.cluster_max_workers = 4
 
