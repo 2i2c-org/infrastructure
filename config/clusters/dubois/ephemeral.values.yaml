@@ -1,4 +1,6 @@
 jupyterhub:
+  ingress:
+    enabled: false
   hub:
     config:
       JupyterHub:
