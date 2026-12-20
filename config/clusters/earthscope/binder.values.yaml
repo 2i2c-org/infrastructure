@@ -145,12 +145,14 @@ jupyterhub:
         scopes:
         - self
         - access:services!service=binder
+  ingress:
+    enabled: false
 binderhub-service:
   enabled: true
   networkPolicy:
     enabled: true
   ingress:
-    enabled: true
+    enabled: false
     hosts: [binder.geolab.earthscope.cloud]
     tls:
     - hosts: [binder.geolab.earthscope.cloud]

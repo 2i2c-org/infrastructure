@@ -2,6 +2,7 @@ jupyterhub-home-nfs:
   enabled: false
 jupyterhub:
   ingress:
+    enabled: false
     hosts: [hub.binder.ghg.2i2c.cloud]
     tls:
     - hosts: [hub.binder.ghg.2i2c.cloud]
@@ -88,7 +89,7 @@ binderhub-service:
   networkPolicy:
     enabled: true
   ingress:
-    enabled: true
+    enabled: false
     hosts: [binder.ghg.2i2c.cloud]
     tls:
     - hosts: [binder.ghg.2i2c.cloud]

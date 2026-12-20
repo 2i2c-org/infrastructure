@@ -71,12 +71,14 @@ jupyterhub:
           # Admin users will by default have access:services, so this is only
           # observed to be required for non-admin users.
         - access:services!service=binder
+  ingress:
+    enabled: false
 binderhub-service:
   enabled: true
   networkPolicy:
     enabled: true
   ingress:
-    enabled: true
+    enabled: false
     hosts: [binder.opensci.2i2c.cloud]
     tls:
     - hosts: [binder.opensci.2i2c.cloud]

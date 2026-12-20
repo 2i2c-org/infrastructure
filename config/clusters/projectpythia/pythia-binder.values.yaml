@@ -66,12 +66,14 @@ jupyterhub:
       user:
         scopes:
         - self
-          # Admin users will by default have access:services, so this is only
-          # observed to be required for non-admin users.
+            # Admin users will by default have access:services, so this is only
+            # observed to be required for non-admin users.
         - access:services!service=binder
+  ingress:
+    enabled: false
 binderhub-service:
   ingress:
-    enabled: true
+    enabled: false
     hosts: [binder.pythia.2i2c.cloud]
     tls:
     - hosts: [binder.pythia.2i2c.cloud]
@@ -108,7 +110,7 @@ binderhub-service:
     value: service-binder
   - name: JUPYTERHUB_API_URL
     value: http://hub.pythia-binder.svc.cluster.local:8081/hub/api
-    # Without this, the redirect URL to /hub/api/... gets
-    # appended to binderhub's URL instead of the hub's
+      # Without this, the redirect URL to /hub/api/... gets
+      # appended to binderhub's URL instead of the hub's
   - name: JUPYTERHUB_BASE_URL
     value: https://hub.binder.pythia.2i2c.cloud/

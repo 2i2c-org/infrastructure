@@ -12,6 +12,7 @@ jupyterhub:
       nodeSelector:
         capi.stackhpc.com/node-group: core
   ingress:
+    enabled: false
     hosts:
     - hub.projectpythia.org
     tls:
@@ -114,7 +115,7 @@ binderhub-service:
     capi.stackhpc.com/node-group: core
     hub.jupyter.org/node-purpose:
   ingress:
-    enabled: true
+    enabled: false
     hosts:
     - binder.projectpythia.org
     tls:
