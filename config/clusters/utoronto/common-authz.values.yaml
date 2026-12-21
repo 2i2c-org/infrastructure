@@ -36,12 +36,5 @@ jupyterhub:
         cfg.scope = [*build_auth_urls.scopes, *get_course_groups.scopes]
     config:
       GenericOAuthenticator:
-        allow_all: false
-        admin_users: []
-        admin_groups:
-        - course::2i2c-jupyter-test::role::TeacherEnrollment
-        - course::2i2c-jupyter-test::section::Another&20Section
-        allowed_groups:
-        - course::2i2c-jupyter-test
         manage_groups: true
         auth_state_groups_key: canvas-groups
