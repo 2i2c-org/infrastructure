@@ -1,8 +1,4 @@
 jupyterhub:
-  singleuser:
-    image:
-      name: quay.io/2i2c/utoronto-image
-      tag: 2026-12-01
   hub:
     db:
       pvc:

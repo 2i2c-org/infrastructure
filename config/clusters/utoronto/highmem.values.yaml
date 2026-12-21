@@ -25,6 +25,9 @@ jupyterhub:
         # prod stores logs, so let's make it big
         storage: 60Gi
   singleuser:
+    image:
+      name: quay.io/2i2c/utoronto-image
+      tag: 60eed9b-security-patch-2025-07-28
     memory:
       limit: 8G
       guarantee: 8G
