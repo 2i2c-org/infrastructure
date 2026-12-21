@@ -20,4 +20,32 @@ jupyterhub:
     defaultUrl: /rstudio
     image:
       name: quay.io/2i2c/utoronto-r-image
-      tag: c1a912491c87
+      tag: f64df723fb23
+    initContainers:
+      # Migrate RStudio data on a per-user basis
+      # This should be removed once all users have been migrated.
+      # A manual migration step that does not clobber existing users would be fine!
+    - name: move-rstudio
+      image: busybox:1.36.1
+      command:
+      - sh
+      - -c
+      - |
+        set -eu
+        if ! test -d "/home/jovyan/.local/share/rstudio"; then
+          echo "RStudio data does not exist, skipping..."
+          exit 0;
+        fi
+        if test -d "/home/jovyan/.local/share/rstudio.2026.old"; then
+          echo "RStudio data has already been moved, skipping..."
+          exit 0;
+        fi
+        echo "Moving RStudio data..."
+        mv /home/jovyan/.local/share/rstudio /home/jovyan/.local/share/rstudio.2026.old
+      volumeMounts:
+      - name: home
+        mountPath: /home/jovyan
+        subPath: '{escaped_username}'
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
