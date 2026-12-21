@@ -23,17 +23,17 @@ We can activate cost allocation tags for AWS accounts that we have billing permi
 Activating cost allocation tags is always disabled by default and must be explicitly enabled on a per-community basis.
 :::
 
-`````{tab-set}
+:::::{tab-set}
 
-````{tab-item} 2i2c SSO
+::::{tab-item} Internal
 :sync: member-2i2c
 
 AWS accounts managed by the [2i2c SSO](#cloud-access:aws-sso) have cost allocation tags already enabled with the overarching billing account. Cost tags only need to be activated once per AWS organization.
 
 See the [topic guide](#topic:monitoring-alerting:cost-monitoring) for more information on which cost allocation tags are activated.
-````
+::::
 
-````{tab-item} Standalone + billing access
+::::{tab-item} External & billing
 :sync: standalone
 
 Explicitly activate the cost allocation tags by setting
@@ -56,9 +56,9 @@ If the apply operation fails with the following errors:
 2. _Linked account doesn't have access to cost allocation tags._
 
    This means we do not have billing permissions on the AWS account and is likely managed by a community (see Community-managed account).
-````
+::::
 
-````{tab-item} Community + no billing access
+::::{tab-item} External & billing 🔐
 :sync: member-community
 
 We require a community member with the relevant billing permissions to enable the cost allocation tags on our behalf.
@@ -87,9 +87,180 @@ Below is a template message you can send to the technical contact. Note that `<$
 >    - `kubernetes.io/created-for/pvc/name`
 >    - `kubernetes.io/created-for/pvc/namespace`
 
-````
+::::
 
-`````
+::::{tab-item} External & managed billing
+:sync: managed-community
+
+Certain AWS Resellers may provide their own set of supported cost tags. `jupyterhub-cost-monitoring` can be configured to query against a different set of tags, and the infrastructure provisioned by 2i2c can be configured to use the same values. The following configuration can be set to declare the externally managed tags at the infrastructure level:
+
+```{code} terraform
+:filename: terraform/aws/projects/$CLUSTER_NAME.tfvars
+:name: tf-ext-cost-tags
+# Do not try to activate tags
+enable_jupyterhub_cost_tags = false
+
+# Define external tags
+external_cost_tags = {
+  cluster_name : "Project",
+  hub_name : "SubProject",
+  purpose : "Group"
+}
+```
+```{code} jsonnet
+:filename: eksctl/$CLUSTER_NAME.eksctl
+:name: eksctl-ext-cost-tags
+local costTags = import './libsonnet/cost-tags.jsonnet';
+
+local costTagsScheme = costTags.buildDefaultCostTags(true) + costTags.adaptExternalCostTags(
+  clusterName=['Project'],
+  hubName=['SubProject'],
+  purpose=['Group'],
+);
+local c = cluster.makeCluster(
+  ...,
+  costTagsScheme=costTagsScheme
+);
+c
+```
+
+Meanwhile, we must also ensure that dynamically created resources use the proper tags, e.g. Prometheus, Grafana, and JupyterHub:
+```{code} yaml
+:filename: config/clusters/$CLUSTER_NAME/support.values.yaml
+:name: helm-ext-cost-tags-support
+storageClass:
+  aws:
+    enabled: true
+    name: &storageClass gp3-rwo-retain-support
+    type: gp3
+    parameters:
+      tagSpecification_1: Project=<CLUSTER_NAME>
+      tagSpecification_2: SubProject=support
+grafana:
+  persistence:
+    storageClassName: *storageClass
+prometheus:
+  alertmanager:
+    persistence:
+      storageClass: *storageClass
+  server:
+    persistentVolume:
+      storageClass: *storageClass
+
+```
+```{code} yaml
+:filename: config/clusters/$CLUSTER_NAME/prod.values.yaml
+:name: helm-ext-cost-tags-hub
+hubDBStorageClass:
+  aws:
+    enabled: true
+    name: &storageClass gp3-rwo-retain-prod
+    type: gp3
+    parameters:
+      tagSpecification_1: Project=<CLUSTER_NAME>
+      tagSpecification_2: SubProject=prod
+
+jupyterhub:
+  hub:
+    db:
+      pvc:
+        storageClassName: *storageClass
+```
+Finally, we must configure `jupyterhub-cost-monitoring` to filter by these tags rather than the defaults:
+```{code} yaml
+:filename: config/clusters/$CLUSTER_NAME/support.values.yaml
+jupyterhub-cost-monitoring:
+  config:
+    AWSCostExplorer:
+      attributable_costs_filter:
+        Or:
+        - Tags:
+            Key: Project
+            MatchOptions:
+            - EQUALS
+            Values:
+            - "<CLUSTER_NAME>"
+      core_costs_filter:
+        Or:
+        - And:
+          - Dimensions:
+              Key: SERVICE
+              MatchOptions:
+              - EQUALS
+              Values:
+              - EC2 - Other
+          - Tags:
+              Key: Group
+              MatchOptions:
+              - EQUALS
+              Values:
+              - core
+        - And:
+          - Dimensions:
+              Key: SERVICE
+              MatchOptions:
+              - EQUALS
+              Values:
+              - Amazon Elastic Compute Cloud - Compute
+          - Tags:
+              Key: Group
+              MatchOptions:
+              - EQUALS
+              Values:
+              - core
+        - And:
+          - Dimensions:
+              Key: SERVICE
+              MatchOptions:
+              - EQUALS
+              Values:
+              - EC2 - Other
+          - Dimensions:
+              Key: USAGE_TYPE_GROUP
+              MatchOptions:
+              - EQUALS
+              Values:
+              - 'EC2: NAT Gateway - Running Hours'
+              - 'EC2: NAT Gateway - Data Processed'
+        - And:
+          - Dimensions:
+              Key: SERVICE
+              MatchOptions:
+              - EQUALS
+              Values:
+              - EC2 - Other
+          - Tags:
+              Key: Group
+              MatchOptions:
+              - EQUALS
+              Values:
+              - hub-db-dir
+        - And:
+          - Dimensions:
+              Key: SERVICE
+              MatchOptions:
+              - EQUALS
+              Values:
+              - EC2 - Other
+          - Tags:
+              Key: SubProject
+              MatchOptions:
+              - EQUALS
+              Values:
+              - support
+      home_storage_costs_filter:
+        Tags:
+          Key: Group
+          MatchOptions:
+          - EQUALS
+          Values:
+          - home-nfs
+      hub_name_tag: SubProject
+```
+::::
+
+
+:::::
 
 ### 3. (optional) Backfill billing data
 
