@@ -23,6 +23,8 @@ jupyterhub:
       tag: f64df723fb23
     initContainers:
       # Migrate RStudio data on a per-user basis
+      # This should be removed once all users have been migrated.
+      # A manual migration step that does not clobber existing users would be fine!
     - name: move-rstudio
       image: busybox:1.36.1
       command:
