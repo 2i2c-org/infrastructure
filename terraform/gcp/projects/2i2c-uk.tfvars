@@ -8,22 +8,17 @@ billing_account_id = "0157F7-E3EA8C-25AC3C"
 filestores = {}
 
 k8s_versions = {
-  min_master_version : "1.36.4-gke.1495002",
-  core_nodes_version : "1.36.4-gke.1495002",
-  notebook_nodes_version : "1.36.4-gke.1495002",
+  min_master_version : "1.37.3-gke.1094000",
+  core_nodes_version : "1.37.3-gke.1094000",
+  notebook_nodes_version : "1.37.3-gke.1094000",
 }
 
 core_node_machine_type = "n2-highmem-4"
-enable_network_policy  = true
 
 notebook_nodes = {
-  # FIXME: To be deleted
-  # Currently returning Internal Error on delete attempts
   "n2-highmem-4" : {
-    min : 0,
-    max : 100,
     machine_type : "n2-highmem-4",
-    node_version : "1.34.4-gke.1130000",
+    node_version : "1.36.4-gke.1495002",
     taints : [
       # Prevent new pods from scheduling here.
       {
@@ -34,24 +29,21 @@ notebook_nodes = {
     ],
   },
   "n2-highmem-4-a" : {
-    min : 0,
-    max : 100,
     machine_type : "n2-highmem-4",
-  },
+  }
   "n2-highmem-16" : {
-    min : 0,
-    max : 100,
     machine_type : "n2-highmem-16",
   },
   "n2-highmem-64" : {
-    min : 0,
-    max : 100,
     machine_type : "n2-highmem-64",
   },
 }
 
-user_buckets = {}
+dask_nodes = {}
 
+enable_network_policy = true
+
+user_buckets = {}
 persistent_disks = {
   "staging" = {
     size        = 10 # in GB

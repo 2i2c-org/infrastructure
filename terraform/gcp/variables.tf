@@ -56,6 +56,8 @@ variable "k8s_version_prefixes" {
     "1.34.",
     "1.35.",
     "1.36.",
+    "1.37.",
+    "1.38.",
     "1."
   ]
   description = <<-EOT
@@ -85,9 +87,9 @@ variable "k8s_versions" {
 
 variable "notebook_nodes" {
   type = map(object({
-    min : number,
-    max : number,
     machine_type : string,
+    min : optional(number, 0),
+    max : optional(number, 20),
     labels : optional(map(string), {}),
     taints : optional(list(object({
       key : string,
@@ -118,15 +120,25 @@ variable "notebook_nodes" {
     node_version : optional(string, ""),
   }))
   description = "Notebook node pools to create"
-  default     = {}
+  default = {
+    "n2-highmem-4" : {
+      machine_type : "n2-highmem-4",
+    },
+    "n2-highmem-16" : {
+      machine_type : "n2-highmem-16",
+    },
+    "n2-highmem-64" : {
+      machine_type : "n2-highmem-64",
+    },
+  }
 }
 
 variable "dask_nodes" {
   type = map(object({
-    min : number,
-    max : number,
-    preemptible : optional(bool, true),
     machine_type : string,
+    min : optional(number, 0),
+    max : optional(number, 20),
+    preemptible : optional(bool, true),
     labels : optional(map(string), {}),
     taints : optional(list(object({
       key : string,
@@ -151,8 +163,14 @@ variable "dask_nodes" {
     zones : optional(list(string), [])
     node_version : optional(string, ""),
   }))
-  description = "Dask node pools to create. Defaults to notebook_nodes"
-  default     = {}
+  description = "Dask node pools to create. Defaults to n2-highmem-16 nodes. See https://github.com/2i2c-org/infrastructure/issues/2687"
+  default = {
+    "n2-highmem-16" : {
+      min : 0,
+      max : 20,
+      machine_type : "n2-highmem-16"
+    }
+  }
 }
 
 variable "cd_sa_roles" {

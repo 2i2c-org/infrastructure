@@ -117,7 +117,7 @@ Setting up dask nodepools with terraform can be done by adding the following to 
 dask_nodes = {
   "n2-highmem-16" : {
     min : 0,
-    max : 100,
+    max : 20,
     machine_type : "n2-highmem-16",
   },
 }

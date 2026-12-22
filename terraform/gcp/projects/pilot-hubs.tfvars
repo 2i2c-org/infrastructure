@@ -33,17 +33,17 @@ persistent_disks = {
 notebook_nodes = {
   "n2-highmem-4" : {
     min : 0,
-    max : 100,
+    max : 1,
     machine_type : "n2-highmem-4",
   },
   "n2-highmem-16" : {
     min : 0,
-    max : 100,
+    max : 1,
     machine_type : "n2-highmem-16",
   },
   "n2-highmem-64" : {
     min : 0,
-    max : 100,
+    max : 1,
     machine_type : "n2-highmem-64",
   }
 }

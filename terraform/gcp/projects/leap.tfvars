@@ -10,7 +10,7 @@ budget_alert_enabled = false
 billing_account_id   = ""
 
 k8s_versions = {
-  min_master_version : "1.35.3-gke.1943000",
+  min_master_version : "1.37.3-gke.1094000",
   core_nodes_version : "1.35.3-gke.1943000",
   notebook_nodes_version : "1.35.3-gke.1943000",
   dask_nodes_version : "1.35.3-gke.1943000",
@@ -92,15 +92,13 @@ hub_cloud_permissions = {
 # Setup notebook node pools
 notebook_nodes = {
   "n2-highmem-4" : {
-    min : 0,
-    max : 100,
     machine_type : "n2-highmem-4",
   },
   "n2-highmem-16-a" : {
     # A minimum of one is configured for LEAP to ensure quick startups at all
     # time. Cost is not a greater concern than optimizing startup times.
     min : 1,
-    max : 100,
+    max : 30,
     machine_type : "n2-highmem-16",
     zones : [
       # For now, risk higher costs in order to find more nodes
@@ -116,7 +114,7 @@ notebook_nodes = {
 
   "n4-highmem-16" : {
     min : 0,
-    max : 100,
+    max : 30,
     machine_type : "n4-highmem-16",
     disk_type : "hyperdisk-balanced",
     zones : [
@@ -131,8 +129,6 @@ notebook_nodes = {
     },
   },
   "n2-highmem-64" : {
-    min : 0,
-    max : 100,
     machine_type : "n2-highmem-64"
     zones : [
       # For now, risk higher costs in order to find more nodes
@@ -144,7 +140,7 @@ notebook_nodes = {
   },
   "gpu-t4" : {
     min : 0,
-    max : 100,
+    max : 10,
     machine_type : "n1-standard-8",
     gpu : {
       enabled : true,
@@ -162,7 +158,7 @@ notebook_nodes = {
   },
   "gpu-l4-a" : {
     min : 0,
-    max : 100,
+    max : 10,
     machine_type : "g2-standard-4",
     gpu : {
       enabled : true,
@@ -179,7 +175,7 @@ notebook_nodes = {
   },
   "gpu-a100-a" : {
     min : 0,
-    max : 100,
+    max : 10,
     machine_type : "a2-highgpu-1g",
     gpu : {
       enabled : true,
@@ -196,15 +192,10 @@ notebook_nodes = {
     ]
 }, }
 
-# Setup a single node pool for dask workers.
-#
-# A not yet fully established policy is being developed about using a single
-# node pool, see https://github.com/2i2c-org/infrastructure/issues/2687.
-#
 dask_nodes = {
   "n2-highmem-16" : {
     min : 0,
-    max : 200,
+    max : 50,
     # Disable preemptive nodes for dask so we can remove possible complications
     # on why some dask computations are dying off.
     # See https://github.com/2i2c-org/infrastructure/issues/2396

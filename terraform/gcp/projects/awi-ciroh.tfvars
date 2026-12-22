@@ -27,10 +27,10 @@ budget_alert_enabled = false
 billing_account_id   = ""
 
 k8s_versions = {
-  min_master_version : "1.35.3-gke.1943000",
-  core_nodes_version : "1.35.3-gke.1943000",
-  notebook_nodes_version : "1.35.3-gke.1943000",
-  dask_nodes_version : "1.35.3-gke.1943000",
+  min_master_version : "1.37.3-gke.1094000",
+  core_nodes_version : "1.37.3-gke.1094000",
+  notebook_nodes_version : "1.37.3-gke.1094000",
+  dask_nodes_version : "1.37.3-gke.1094000",
 }
 
 user_buckets = {
@@ -55,8 +55,6 @@ user_buckets = {
 # Setup notebook node pools
 notebook_nodes = {
   "n2-highmem-4" : {
-    min : 0,
-    max : 100,
     machine_type : "n2-highmem-4",
     zones : [
       # For now, risk higher costs in order to find more nodes
@@ -66,9 +64,7 @@ notebook_nodes = {
       "us-central1-f"
     ]
   },
-  "n2-highmem-16-a" : {
-    min : 0,
-    max : 100,
+  "n2-highmem-16" : {
     machine_type : "n2-highmem-16",
     zones : [
       # For now, risk higher costs in order to find more nodes
@@ -78,26 +74,37 @@ notebook_nodes = {
       "us-central1-f"
     ]
   },
+  "n2-highmem-16-a" : {
+    machine_type : "n2-highmem-16",
+    node_version : "1.35.3-gke.1943000",
+    taints : [
+      # Prevent new pods from scheduling here.
+      {
+        key : "manual-phaseout"
+        value : "noop"
+        effect : "NO_SCHEDULE"
+      }
+    ],
+    zones : [
+      # For now, risk higher costs in order to find more nodes
+      "us-central1-b",
+      "us-central1-a",
+      "us-central1-c",
+      "us-central1-f"
+    ]
+  },
   "n2-highmem-64" : {
-    min : 0,
-    max : 100,
     machine_type : "n2-highmem-64",
   },
   "n2-standard-16" : {
-    min : 0,
-    # Keep the numbers down, for safety!
-    max : 100,
     machine_type : "n2-standard-16",
   },
   "n2-standard-64" : {
-    min : 0,
-    # Keep the numbers down, for safety!
-    max : 20,
     machine_type : "n2-standard-64",
   },
   "gpu-t4" : {
     min : 0,
-    max : 20,
+    max : 10,
     machine_type : "n1-highmem-8",
     gpu : {
       enabled : true,
@@ -112,19 +119,6 @@ notebook_nodes = {
       "us-central1-c",
       "us-central1-f"
     ]
-  },
-}
-
-# Setup a single node pool for dask workers.
-#
-# A not yet fully established policy is being developed about using a single
-# node pool, see https://github.com/2i2c-org/infrastructure/issues/2687.
-#
-dask_nodes = {
-  "n2-highmem-16" : {
-    min : 0,
-    max : 200,
-    machine_type : "n2-highmem-16"
   },
 }
 

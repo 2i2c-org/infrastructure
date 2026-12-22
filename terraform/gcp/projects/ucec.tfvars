@@ -42,26 +42,19 @@ persistent_disks = {
     name_suffix = "ebfm"
   }
 }
-
 notebook_nodes = {
   "n2-highmem-4" : {
-    min : 0,
-    max : 100,
     machine_type : "n2-highmem-4",
   },
   "n2-highmem-16" : {
-    min : 0,
-    max : 100,
     machine_type : "n2-highmem-16",
   },
   "n2-highmem-64" : {
-    min : 0,
-    max : 100,
     machine_type : "n2-highmem-64",
   },
   "gpu-t4" : {
     min : 0,
-    max : 100,
+    max : 10,
     machine_type : "n1-highmem-8",
     gpu : {
       enabled : true,
@@ -78,9 +71,7 @@ notebook_nodes = {
     ]
   },
 }
-
-
-
+dask_nodes = {}
 user_buckets = {
   "scratch-staging" : {
     "delete_after" : 7,

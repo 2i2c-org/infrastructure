@@ -462,21 +462,6 @@ core_node_max_count   = 40
 enable_network_policy = true
 
 notebook_nodes = {
-  "n2-highmem-4-b" : {
-    min : 0,
-    max : 100,
-    machine_type : "n2-highmem-4",
-    disk_size_gb : 150,
-    node_version : "1.34.4-gke.1193000",
-    taints : [
-      # Prevent new pods from scheduling here.
-      {
-        key : "manual-phaseout"
-        value : "noop"
-        effect : "NO_SCHEDULE"
-      }
-    ],
-  },
   "n2-highmem-4-a" : {
     min : 2,
     max : 100,
@@ -514,27 +499,10 @@ notebook_nodes = {
     ]
   },
   "n2-highmem-16" : {
-    min : 0,
-    max : 100,
     machine_type : "n2-highmem-16",
   },
   "n2-highmem-64" : {
-    min : 0,
-    max : 100,
     machine_type : "n2-highmem-64",
-  },
-}
-
-# Setup a single node pool for dask workers.
-#
-# A not yet fully established policy is being developed about using a single
-# node pool, see https://github.com/2i2c-org/infrastructure/issues/2687.
-#
-dask_nodes = {
-  "n2-highmem-16" : {
-    min : 0,
-    max : 100,
-    machine_type : "n2-highmem-16"
   },
 }
 

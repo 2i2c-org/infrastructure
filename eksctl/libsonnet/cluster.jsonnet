@@ -388,7 +388,7 @@ local defaultCostTagsScheme = costTags.buildDefaultCostTags(enableLegacyScheme=t
         instanceType=instanceType,
         generation=generation,
         minSize=0,
-        maxSize=100,
+        maxSize=30,
         extraTags=extraTags,
         extraLabels={ 'k8s.dask.org/node-purpose': 'scheduler' },
         costTagsScheme=costTagsScheme,
@@ -427,7 +427,7 @@ local defaultCostTagsScheme = costTags.buildDefaultCostTags(enableLegacyScheme=t
         instanceType=instanceType,
         generation=generation,
         minSize=0,
-        maxSize=100,
+        maxSize=50,
         extraTags=extraTags,
         costTagsScheme=costTagsScheme,
       )
