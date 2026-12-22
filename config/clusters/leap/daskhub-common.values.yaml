@@ -5,10 +5,10 @@ basehub:
       enabled: true
   dask-gateway:
     enabled: true
-    extraConfig:
-      limit-workers: |
-        c.KubeClusterConfig.cluster_max_workers = 50
     gateway:
+      extraConfig:
+        limit-workers: |
+          c.KubeClusterConfig.cluster_max_workers = 50
       auth:
         type: jupyterhub
         jupyterhub:
