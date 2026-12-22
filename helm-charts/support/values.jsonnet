@@ -645,7 +645,7 @@ local scratchDiskVACConfigMapping = {
               receiver: 'pod-stuck-in-state-pager',
               matchers: [
                 'cluster =~ .*',
-                'alertname =~ ".*stuck in state.*"',
+                'alertname =~ "Pod stuck in .*"',
               ],
             },
             {
