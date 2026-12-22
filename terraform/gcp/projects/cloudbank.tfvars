@@ -464,7 +464,7 @@ enable_network_policy = true
 notebook_nodes = {
   "n2-highmem-4-a" : {
     min : 2,
-    max : 100,
+    max : 50,
     machine_type : "n2-highmem-4",
     disk_size_gb : 150,
     zones : [
