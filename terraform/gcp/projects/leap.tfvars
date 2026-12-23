@@ -95,47 +95,11 @@ notebook_nodes = {
     machine_type : "n2-highmem-4",
   },
   # To be deleted when empty
-  "n2-highmem-16-a" : {
+  "n2-highmem-16-d" : {
     min : 1,
     max : 30,
     machine_type : "n2-highmem-16",
-    node_version : "1.35.3-gke.1943000",
-    taints : [
-      # Prevent new pods from scheduling here.
-      {
-        key : "manual-phaseout"
-        value : "noop"
-        effect : "NO_SCHEDULE"
-      }
-    ],
     zones : [
-      "us-central1-c",
-      "us-central1-a",
-      "us-central1-b",
-      "us-central1-f"
-    ],
-    labels : {
-      "2i2c-node-like" : "n2-highmem-16"
-    },
-  },
-
-  "n2-highmem-16-b" : {
-    # A minimum of one is configured for LEAP to ensure quick startups at all
-    # time. Cost is not a greater concern than optimizing startup times.
-    min : 1,
-    max : 30,
-    machine_type : "n2-highmem-16",
-    node_version : "1.35.3-gke.1943000",
-    taints : [
-      # Prevent new pods from scheduling here.
-      {
-        key : "manual-phaseout"
-        value : "noop"
-        effect : "NO_SCHEDULE"
-      }
-    ],
-    zones : [
-      # For now, risk higher costs in order to find more nodes
       "us-central1-c",
       "us-central1-a",
       "us-central1-b",
@@ -145,32 +109,6 @@ notebook_nodes = {
       "2i2c-node-like" : "n2-highmem-16"
     },
   }
-
-  "n4-highmem-16" : {
-    min : 0,
-    max : 30,
-    machine_type : "n4-highmem-16",
-    disk_type : "hyperdisk-balanced",
-    zones : [
-      # For now, risk higher costs in order to find more nodes
-      "us-central1-c",
-      "us-central1-a",
-      "us-central1-b",
-      "us-central1-f"
-    ],
-    labels : {
-      "2i2c-node-like" : "n2-highmem-16"
-    },
-    node_version : "1.35.3-gke.1943000",
-    taints : [
-      # Prevent new pods from scheduling here.
-      {
-        key : "manual-phaseout"
-        value : "noop"
-        effect : "NO_SCHEDULE"
-      }
-    ],
-  },
   "n4-highmem-16-c" : {
     min : 0,
     max : 30,
