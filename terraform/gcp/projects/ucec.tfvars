@@ -20,9 +20,9 @@ billing_account_id   = "0157F7-E3EA8C-25AC3C"
 single_process_oom_kill = false
 
 k8s_versions = {
-  min_master_version : "1.36.6-gke.1403000",
-  core_nodes_version : "1.35.3-gke.1943000",
-  notebook_nodes_version : "1.35.3-gke.1943000",
+  min_master_version : "1.37.3-gke.1094000",
+  core_nodes_version : "1.37.3-gke.1094000",
+  notebook_nodes_version : "1.37.3-gke.1094000",
 }
 
 core_node_machine_type = "n2-highmem-2"
