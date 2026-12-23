@@ -78,3 +78,12 @@ ebs_volumes = {
 }
 
 enable_nfs_backup = true
+
+exporter = {
+  "events" : {
+    enabled = true
+  },
+  "logs" : {
+    enabled = true
+  }
+}

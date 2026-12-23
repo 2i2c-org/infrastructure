@@ -338,12 +338,24 @@ variable "external_cost_tags" {
   EOT
 }
 
-variable "enable_k8s_event_exporter" {
-  type        = bool
-  default     = false
+variable "exporter" {
+  type = object({
+    events = optional(object({
+      enabled       = optional(bool, false)
+      sa_name       = optional(string, "support-fluent-bit")
+      aws_role_name = optional(string, "k8s_event_exporter_cloudwatch")
+    }), {})
+
+    logs = optional(object({
+      enabled       = optional(bool, false)
+      sa_name       = optional(string, "fluent-bit-collector-logs")
+      aws_role_name = optional(string, "k8s_logs_exporter_cloudwatch")
+    }), {})
+  })
+  default     = {}
   description = <<-EOT
-  Create an IAM role letting the support chart's fluent-bit deployment write
-  Kubernetes Events to CloudWatch Logs.
+  Create IAM roles letting the support chart's fluent-bit various installations
+  export to CloudWatch Logs. Currently exporting events and logs is supported.
   EOT
 }
 
