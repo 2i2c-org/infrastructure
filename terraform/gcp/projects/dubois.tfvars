@@ -16,21 +16,13 @@ k8s_versions = {
   core_nodes_version : "1.35.3-gke.1943000",
   notebook_nodes_version : "1.35.3-gke.1943000",
 }
-
+# This cluster is pending decommission, so let's reduce the number of nodes that can be spawn to 1 for security reasons
 notebook_nodes = {
   "n2-highmem-4" : {
     min : 0,
-    max : 100,
+    max : 1,
     machine_type : "n2-highmem-4",
   },
-  "n2-highmem-16" : {
-    min : 0,
-    max : 100,
-    machine_type : "n2-highmem-16",
-  },
-  "n2-highmem-64" : {
-    min : 0,
-    max : 100,
-    machine_type : "n2-highmem-64",
-  }
 }
+
+dask_nodes = {}

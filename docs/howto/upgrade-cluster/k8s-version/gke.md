@@ -78,7 +78,7 @@ notebook_nodes = {
   # ...
   "my-existing-nodepool-name" : {
     min : 0,
-    max : 100,
+    max : 20,
     machine_type : "n2-highmem-4",
     node_version : "<OLD-GKE-VERSION>",
     taints : [

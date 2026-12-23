@@ -60,34 +60,9 @@ enable_network_policy  = true
 #  # Tip: add more namespaces below, if this cluster will be multi-tenant
 #}
 
-notebook_nodes = {
-  "n2-highmem-4" : {
-    min : 0,
-    max : 100,
-    machine_type : "n2-highmem-4",
-  },
-  "n2-highmem-16" : {
-    min : 0,
-    max : 100,
-    machine_type : "n2-highmem-16",
-  },
-  "n2-highmem-64" : {
-    min : 0,
-    max : 100,
-    machine_type : "n2-highmem-64",
-  }
-}
 
-{% if dask_nodes == "daskhub" %}
-dask_nodes = {
-#  A not yet fully established policy is being developed about using a single
-#  node pool, see https://github.com/2i2c-org/infrastructure/issues/2687.
-  "n2-highmem-16" : {
-    min : 0,
-    max : 200,
-    machine_type : "n2-highmem-16",
-  },
-}
+{% if dask_nodes != "daskhub" %}
+dask_nodes = {}
 {% endif %}
 
 filestores = {}
