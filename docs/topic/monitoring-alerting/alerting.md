@@ -88,6 +88,7 @@ At the time of writing, we have the following [alerting rules groups](https://pr
    - node scaleups exceed twice the rolling daily average, and CPU utilisation is above 80%.
    - `jupyterhub_total_user` counts exceeds more than 5 users per hour sustained over 3 hours.
    - Dask worker node count exceeds more than 10 nodes for over 30 minutes
+   - cryptnono kills a process, such as a crypto miner
 7. **Possible application outage**
    For when an application is not working as expected.
 
