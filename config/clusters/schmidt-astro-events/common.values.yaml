@@ -26,9 +26,9 @@ jupyterhub:
       gitRepoUrl: https://github.com/uw-ssec/jhub-homepages
       templateVars:
         org:
-          name: Schmidt Observatory System Science Symposium
+          name: Schmidt Observatory System
           logo_url: https://symposium.schmidtobservatorysystem.org/static/assets/logo-nav.png
-          url: https://symposium.schmidtobservatorysystem.org/
+          url: https://schmidtobservatorysystem.org/
         designed_by:
           name: 2i2c
           url: https://2i2c.org
@@ -67,9 +67,9 @@ jupyterhub:
               image: '{value}'
           choices:
             01-florence:
-              display_name: Florence Symposium 2026
+              display_name: Interactive Demo
               description: |
-                Florence Symposium (+ Schmidt Base + Pangeo)
+                Interactive Demo (+ Schmidt Base + Pangeo)
               kubespawner_override:
                 image: quay.io/2i2c/schmidt-astro-florence-symposium:2026-11-23
             02-base:
