@@ -44,3 +44,11 @@ calico:
 nvidiaDevicePlugin:
   aws:
     enabled: true
+
+# Turn on GZip compression
+nginx-ingress:
+  controller:
+    config:
+      entries:
+        http-snippets: |
+          gzip on;
