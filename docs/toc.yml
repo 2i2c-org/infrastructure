@@ -79,6 +79,7 @@ project:
     children:
     - file: howto/create-an-alert-triggered-workflow.md
     - file: howto/migrate-ingress.md
+    - file: howto/migrate-to-external-cost-tags.md
     - file: howto/regenerate-smce-creds.md
     - file: howto/send-secrets.md
     - file: howto/budgeting-billing/index.md
