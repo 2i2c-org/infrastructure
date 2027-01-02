@@ -52,5 +52,5 @@ them. Since none of the code for cryptnono itself is secret, this does not confl
 (topic:cryptnono:future)=
 ## Future work
 
-`cryptnono` also exposes prometheus metrics about processes it has killed. We currently *do* collect these,
-but there is no Grafana dashboard that exposes them yet.
+`cryptnono` also exposes prometheus metrics about processes it has killed. We collect these and alert
+when it kills a process, but there is no Grafana dashboard that exposes them yet.
